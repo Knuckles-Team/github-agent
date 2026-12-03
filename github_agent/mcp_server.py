@@ -219,7 +219,9 @@ def register_auto_merge_tools(mcp: FastMCP):
     """Register the GraphQL-only pull request auto-merge tools."""
 
     @mcp.tool(
-        tags={"pulls"}, annotations={"readOnlyHint": False, "destructiveHint": True}
+        tags={"pulls"},
+        annotations={"readOnlyHint": False, "destructiveHint": True},
+        meta={"owner_approval_required": True},
     )
     async def github_pulls_enable_auto_merge(
         owner: str = Field(description="Repository owner."),
@@ -379,6 +381,13 @@ def register_graphql_tools(mcp: FastMCP):
             return {"error": "Failed to discover GitHub GraphQL schema"}
 
 
+#: Operations the SDK refuses to serve unless they declare the owner-approval
+#: flag (SCION-SCM-R003.3): every non-read method whose name holds the
+#: ``merge`` token.
+OWNER_APPROVAL_OPERATIONS: tuple[str, ...] = (
+    "merge_pull_request",
+)
+
 TOOL_REGISTRY = [
     ("pulls", "PULLTOOL", register_auto_merge_tools),
     ("ingest", "INGESTTOOL", register_ingest_tools),
@@ -406,6 +415,10 @@ def get_mcp_instance() -> tuple[Any, Any, Any, Any, Any]:
         get_client=get_client,
         service="github-agent",
         tool_registry=TOOL_REGISTRY,
+        manifest=[
+            {"method": method, "owner_approval_required": True}
+            for method in OWNER_APPROVAL_OPERATIONS
+        ],
     )
 
     for mw in middlewares:

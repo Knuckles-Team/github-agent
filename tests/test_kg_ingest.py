@@ -12,9 +12,10 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from scion_sdk.ingest import KnowledgeIngest
+from scion_sdk.ingest import AcceptedContract, KnowledgeIngest
 
 from github_agent.kg_ingest import (
+    CONTRACT,
     ingest_entities,
     ingest_issues,
     ingest_pipeline_runs,
@@ -27,6 +28,9 @@ from github_agent.kg_ingest import (
 class _FakeTransport:
     def __init__(self) -> None:
         self.requests: list[Any] = []
+
+    async def accepted_contract(self, _connector: str) -> AcceptedContract:
+        return AcceptedContract(CONTRACT.digest)
 
     async def source_status(self, connector: str, stream: str) -> Any:
         return SimpleNamespace(
@@ -101,7 +105,7 @@ async def test_ingest_repositories_maps_repo_and_owner(ingest):
     assert res == {"nodes": 2, "edges": 1}
     records = _records(transport)
     repo = records["github:repository:42"]
-    assert repo["fullName"] == "acme/api"
+    assert repo["repositoryFullName"] == "acme/api"
     assert repo["isPrivate"] is True
     assert repo["externalToolId"] == "42"
     org = records["github:organization:acme"]

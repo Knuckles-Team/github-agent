@@ -18,14 +18,16 @@ input or when the SDK reports :class:`IngestError`/:class:`IngestUnavailableErro
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import time
+from pathlib import Path
 from typing import Any
 
 from scion_sdk.ingest import (
     ChangeSet,
+    ContractSource,
     Entity,
-    IngestBinding,
     IngestError,
     IngestUnavailableError,
     KnowledgeIngest,
@@ -35,8 +37,16 @@ from scion_sdk.ingest import (
 
 logger = logging.getLogger("github_agent.kg")
 
-_ENTITY_BINDING = IngestBinding(connector="github-mcp", stream="github")
-_DOCUMENT_BINDING = IngestBinding(connector="github-mcp", stream="github-documents")
+#: The local declaration the engine must have accepted: the connector's mappings.
+_DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
+
+#: The contract every binding of this connector runs under; its digest is the
+#: SHA-256 of the shipped mapping declaration, so a changed declaration is
+#: refused (``contract_not_accepted``) until the engine accepts the new one.
+CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
+
+_ENTITY_BINDING = CONTRACT.bind("github-mcp", "github")
+_DOCUMENT_BINDING = CONTRACT.bind("github-mcp", "github-documents")
 
 
 def _to_entity(record: dict[str, Any]) -> Entity:
@@ -171,7 +181,7 @@ async def ingest_repositories(
                 "id": node_id,
                 "node_type": "Repository",
                 "name": repo.get("name"),
-                "fullName": repo.get("full_name"),
+                "repositoryFullName": repo.get("full_name"),
                 "htmlUrl": _str(repo.get("html_url")),
                 "defaultBranch": repo.get("default_branch"),
                 "isPrivate": repo.get("private"),

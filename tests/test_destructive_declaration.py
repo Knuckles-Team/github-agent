@@ -9,6 +9,8 @@ from unittest.mock import patch
 import pytest
 import requests
 from fastmcp import Client, FastMCP
+from mcp.shared.exceptions import MCPError
+from scion_sdk.mcp.call_context import APPROVAL_META_KEY
 
 pytestmark = pytest.mark.spec("CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R008")
 
@@ -74,7 +76,14 @@ def test_unconfirmed_call_sends_no_request(name, arguments, monkeypatch):
 
     async def _run():
         async with Client(_server()) as client:
-            refused = await client.call_tool(name, arguments, raise_on_error=False)
+            with pytest.raises(MCPError, match="approval_required"):
+                await client.call_tool(name, arguments)
+            refused = await client.call_tool(
+                name,
+                arguments,
+                raise_on_error=False,
+                meta={APPROVAL_META_KEY: "approval:1"},
+            )
             assert refused.structured_content["cancelled"] is True
 
     asyncio.run(_run())

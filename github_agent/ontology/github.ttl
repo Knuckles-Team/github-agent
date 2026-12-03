@@ -111,8 +111,8 @@
     rdfs:domain core:Repository ;
     rdfs:range xsd:dateTime .
 
-:fullName a owl:DatatypeProperty ;
-    rdfs:label "full name" ;
+:repositoryFullName a owl:DatatypeProperty ;
+    rdfs:label "repository full name" ;
     rdfs:comment "Owner-qualified repository name (owner/repo)." ;
     rdfs:domain core:Repository ;
     rdfs:range xsd:string .
