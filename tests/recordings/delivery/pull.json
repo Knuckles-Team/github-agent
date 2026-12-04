@@ -1,0 +1,59 @@
+{
+  "url": "https://api.test/repos/o/r/pulls/7",
+  "id": 107,
+  "node_id": "PR_node7",
+  "html_url": "https://x.test/o/r/pull/7",
+  "diff_url": "https://x.test/d",
+  "patch_url": "https://x.test/p",
+  "issue_url": "https://api.test/i",
+  "number": 7,
+  "state": "open",
+  "locked": false,
+  "title": "t",
+  "user": {
+    "login": "octo",
+    "id": 1,
+    "node_id": "U_1",
+    "avatar_url": "https://x.test/a",
+    "url": "https://api.test/users/octo",
+    "html_url": "https://x.test/octo",
+    "type": "User",
+    "site_admin": false
+  },
+  "body": null,
+  "created_at": "2026-12-01T10:00:00Z",
+  "updated_at": "2026-12-01T11:00:00Z",
+  "closed_at": null,
+  "merged_at": null,
+  "merge_commit_sha": null,
+  "assignee": null,
+  "assignees": [],
+  "requested_reviewers": [],
+  "requested_teams": [],
+  "labels": [],
+  "milestone": null,
+  "draft": false,
+  "commits_url": "https://api.test/c",
+  "review_comments_url": "https://api.test/rc",
+  "review_comment_url": "x",
+  "comments_url": "https://api.test/cm",
+  "statuses_url": "https://api.test/s",
+  "head": {
+    "sha": "1111111111111111111111111111111111111111",
+    "ref": "feature"
+  },
+  "base": {
+    "ref": "main",
+    "sha": "2222222222222222222222222222222222222222",
+    "repo": {
+      "full_name": "o/r"
+    }
+  },
+  "_links": {},
+  "author_association": "OWNER",
+  "auto_merge": null,
+  "mergeable_state": "clean",
+  "additions": 30,
+  "deletions": 12,
+  "merged": false
+}

@@ -11,7 +11,6 @@ from scion_sdk.access_contract import parse_access_contracts
 from scion_sdk.connector import build_server
 from scion_sdk.testing.surface_check import served_surface
 
-ROW_ID = "CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R005"
 CONTRACTS = (
     Path(__file__).resolve().parents[1]
     / "github_agent"
@@ -88,7 +87,7 @@ def _contracts():
     return parse_access_contracts(CONTRACTS.read_text(encoding="utf-8"))
 
 
-@pytest.mark.spec(ROW_ID)
+@pytest.mark.spec("CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R005")
 def test_competency_contracts_certified() -> None:
     tools = served_surface(build_server("github_agent", command_args=[])[1]).tools
     assert (
@@ -96,7 +95,7 @@ def test_competency_contracts_certified() -> None:
     )
 
 
-@pytest.mark.spec(ROW_ID)
+@pytest.mark.spec("CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R005")
 def test_missing_tool_or_column_fails_certification(tmp_path: Path) -> None:
     entity, want = next(iter(EXPECTED.items()))
     (tmp_path / f"{entity}.json").write_text(json.dumps([{want["key"]: "x"}]))

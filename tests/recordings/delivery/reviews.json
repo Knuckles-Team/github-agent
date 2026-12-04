@@ -1,0 +1,50 @@
+[
+  {
+    "id": 11,
+    "user": {
+      "login": "octo",
+      "id": 1,
+      "node_id": "U_1",
+      "avatar_url": "https://x.test/a",
+      "url": "https://api.test/users/octo",
+      "html_url": "https://x.test/octo",
+      "type": "User",
+      "site_admin": false
+    },
+    "state": "APPROVED",
+    "commit_id": "1111111111111111111111111111111111111111",
+    "submitted_at": "2026-12-01T12:00:00Z"
+  },
+  {
+    "id": 12,
+    "user": {
+      "login": "review-bot[bot]",
+      "id": 1,
+      "node_id": "U_1",
+      "avatar_url": "https://x.test/a",
+      "url": "https://api.test/users/review-bot[bot]",
+      "html_url": "https://x.test/review-bot[bot]",
+      "type": "Bot",
+      "site_admin": false
+    },
+    "state": "COMMENTED",
+    "commit_id": "1111111111111111111111111111111111111111",
+    "submitted_at": "2026-12-01T12:05:00Z"
+  },
+  {
+    "id": 13,
+    "user": {
+      "login": "octo",
+      "id": 1,
+      "node_id": "U_1",
+      "avatar_url": "https://x.test/a",
+      "url": "https://api.test/users/octo",
+      "html_url": "https://x.test/octo",
+      "type": "User",
+      "site_admin": false
+    },
+    "state": "PENDING",
+    "commit_id": "1111111111111111111111111111111111111111",
+    "submitted_at": null
+  }
+]

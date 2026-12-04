@@ -1,0 +1,38 @@
+{
+  "event": "issue_comment",
+  "delivery": "d-issue_comment_plain",
+  "payload": {
+    "action": "created",
+    "issue": {
+      "number": 3,
+      "state": "open",
+      "user": {
+        "login": "octo",
+        "id": 1,
+        "node_id": "U_1",
+        "avatar_url": "https://x.test/a",
+        "url": "https://api.test/users/octo",
+        "html_url": "https://x.test/octo",
+        "type": "User",
+        "site_admin": false
+      }
+    },
+    "comment": {
+      "id": 7,
+      "created_at": "2026-12-01T12:20:00Z"
+    },
+    "repository": {
+      "full_name": "o/r"
+    },
+    "sender": {
+      "login": "octo",
+      "id": 1,
+      "node_id": "U_1",
+      "avatar_url": "https://x.test/a",
+      "url": "https://api.test/users/octo",
+      "html_url": "https://x.test/octo",
+      "type": "User",
+      "site_admin": false
+    }
+  }
+}

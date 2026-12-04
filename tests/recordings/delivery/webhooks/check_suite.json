@@ -1,0 +1,39 @@
+{
+  "event": "check_suite",
+  "delivery": "d-check_suite",
+  "payload": {
+    "action": "completed",
+    "check_suite": {
+      "id": 9,
+      "head_sha": "1111111111111111111111111111111111111111",
+      "updated_at": "2026-12-01T12:31:00Z",
+      "pull_requests": [
+        {
+          "number": 7,
+          "head": {
+            "sha": "1111111111111111111111111111111111111111"
+          },
+          "base": {
+            "ref": "main",
+            "repo": {
+              "full_name": "o/r"
+            }
+          }
+        }
+      ]
+    },
+    "repository": {
+      "full_name": "o/r"
+    },
+    "sender": {
+      "login": "github-actions[bot]",
+      "id": 1,
+      "node_id": "U_1",
+      "avatar_url": "https://x.test/a",
+      "url": "https://api.test/users/github-actions[bot]",
+      "html_url": "https://x.test/github-actions[bot]",
+      "type": "Bot",
+      "site_admin": false
+    }
+  }
+}

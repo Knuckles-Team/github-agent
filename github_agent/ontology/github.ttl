@@ -15,7 +15,7 @@
 # :Person / :Document classes (users, release notes) are REUSED, never redefined.
 
 # Shared concepts owned by the epistemic-graph ontology and referenced here, never redeclared:
-# Repository, PullRequest, Release, Branch, Commit, PipelineRun. Only the GitHub-specific subclasses and properties are declared in this pack.
+# Repository, PullRequest, Review, ReviewThread, Release, Branch, Commit, PipelineRun. Only the GitHub-specific subclasses and properties are declared in this pack.
 
 :CheckRun a owl:Class ;
     rdfs:subClassOf core:PipelineRun ;

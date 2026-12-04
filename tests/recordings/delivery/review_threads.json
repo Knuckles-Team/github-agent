@@ -1,0 +1,45 @@
+{
+  "repository": {
+    "pullRequest": {
+      "reviewThreads": {
+        "pageInfo": {
+          "hasNextPage": true,
+          "endCursor": "cursor-2"
+        },
+        "nodes": [
+          {
+            "id": "PRRT_a",
+            "path": "src/a.py",
+            "line": 10,
+            "originalLine": 10,
+            "isResolved": false,
+            "comments": {
+              "nodes": [
+                {
+                  "id": "C_1"
+                },
+                {
+                  "id": "C_2"
+                }
+              ]
+            }
+          },
+          {
+            "id": "PRRT_b",
+            "path": "src/b.py",
+            "line": null,
+            "originalLine": 4,
+            "isResolved": true,
+            "comments": {
+              "nodes": [
+                {
+                  "id": "C_3"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

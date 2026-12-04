@@ -300,6 +300,49 @@ def register_auto_merge_tools(mcp: FastMCP):
         }
 
 
+def register_content_tools(mcp: FastMCP):
+    """Register the governed repository file effect tools."""
+    change_set_field = Field(
+        description="The durable source change set with the repository effect."
+    )
+
+    @mcp.tool(
+        tags={"contents"},
+        annotations={"readOnlyHint": True, "destructiveHint": False},
+    )
+    async def github_repository_file_preview(
+        change_set: dict[str, Any] = change_set_field,
+    ) -> Any:
+        """Preview one approved file effect without any write."""
+        from github_agent.writeback.tool import apply_repository_file
+
+        return await apply_repository_file("preview", change_set)
+
+    @mcp.tool(
+        tags={"contents"},
+        annotations={"readOnlyHint": False, "destructiveHint": False},
+    )
+    async def github_repository_file_apply(
+        change_set: dict[str, Any] = change_set_field,
+    ) -> Any:
+        """Apply one approved, byte-exact file effect as a conditional commit."""
+        from github_agent.writeback.tool import apply_repository_file
+
+        return await apply_repository_file("apply", change_set)
+
+    @mcp.tool(
+        tags={"contents"},
+        annotations={"readOnlyHint": False, "destructiveHint": False},
+    )
+    async def github_repository_file_reconcile(
+        change_set: dict[str, Any] = change_set_field,
+    ) -> Any:
+        """Reconcile one file effect whose outcome is uncertain."""
+        from github_agent.writeback.tool import apply_repository_file
+
+        return await apply_repository_file("reconcile", change_set)
+
+
 def register_graphql_tools(mcp: FastMCP):
     from github_agent.auth import get_graphql_client
 
@@ -386,10 +429,12 @@ def register_graphql_tools(mcp: FastMCP):
 #: ``merge`` token.
 OWNER_APPROVAL_OPERATIONS: tuple[str, ...] = (
     "merge_pull_request",
+    "enable_pull_request_auto_merge",
 )
 
 TOOL_REGISTRY = [
     ("pulls", "PULLTOOL", register_auto_merge_tools),
+    ("contents", "CONTENTTOOL", register_content_tools),
     ("ingest", "INGESTTOOL", register_ingest_tools),
     ("graphql", "GRAPHQLTOOL", register_graphql_tools),
 ]

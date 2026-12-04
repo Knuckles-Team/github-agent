@@ -1,0 +1,21 @@
+{
+  "total_count": 2,
+  "check_runs": [
+    {
+      "id": 21,
+      "name": "unit",
+      "head_sha": "1111111111111111111111111111111111111111",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://x.test/runs/21"
+    },
+    {
+      "id": 22,
+      "name": "lint",
+      "head_sha": "1111111111111111111111111111111111111111",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://x.test/runs/22"
+    }
+  ]
+}

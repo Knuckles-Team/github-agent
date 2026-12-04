@@ -1,0 +1,26 @@
+[
+  {
+    "id": "n1",
+    "reason": "review_requested",
+    "updated_at": "2026-12-02T08:00:00Z",
+    "subject": {
+      "url": "https://api.test/repos/o/r/pulls/7",
+      "type": "PullRequest"
+    },
+    "repository": {
+      "full_name": "o/r"
+    }
+  },
+  {
+    "id": "n2",
+    "reason": "mention",
+    "updated_at": "2026-12-02T09:30:00Z",
+    "subject": {
+      "url": "https://api.test/repos/o/r/issues/3",
+      "type": "Issue"
+    },
+    "repository": {
+      "full_name": "o/r"
+    }
+  }
+]

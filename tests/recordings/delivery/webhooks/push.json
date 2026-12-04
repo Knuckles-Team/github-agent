@@ -1,0 +1,38 @@
+{
+  "event": "push",
+  "delivery": "d-push",
+  "payload": {
+    "ref": "refs/heads/feature",
+    "after": "1111111111111111111111111111111111111111",
+    "pull_requests": [
+      {
+        "number": 7,
+        "head": {
+          "sha": "1111111111111111111111111111111111111111"
+        },
+        "base": {
+          "ref": "main",
+          "repo": {
+            "full_name": "o/r"
+          }
+        }
+      }
+    ],
+    "head_commit": {
+      "timestamp": "2026-12-01T12:40:00Z"
+    },
+    "repository": {
+      "full_name": "o/r"
+    },
+    "sender": {
+      "login": "octo",
+      "id": 1,
+      "node_id": "U_1",
+      "avatar_url": "https://x.test/a",
+      "url": "https://api.test/users/octo",
+      "html_url": "https://x.test/octo",
+      "type": "User",
+      "site_admin": false
+    }
+  }
+}

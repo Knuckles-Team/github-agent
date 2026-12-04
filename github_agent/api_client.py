@@ -6,6 +6,7 @@ from github_agent.api.api_client_commits import Api as CommitsApi
 from github_agent.api.api_client_contents import Api as ContentsApi
 from github_agent.api.api_client_dependabot import Api as DependabotApi
 from github_agent.api.api_client_issues import Api as IssuesApi
+from github_agent.api.api_client_notifications import Api as NotificationsApi
 from github_agent.api.api_client_orgs import Api as OrgsApi
 from github_agent.api.api_client_pages import Api as PagesApi
 from github_agent.api.api_client_pulls import Api as PullsApi
@@ -44,6 +45,7 @@ class Api(
     ContentsApi,
     DependabotApi,
     IssuesApi,
+    NotificationsApi,
     OrgsApi,
     PagesApi,
     PullsApi,

@@ -1,0 +1,17 @@
+{
+  "state": "failure",
+  "statuses": [
+    {
+      "id": 31,
+      "context": "ci/build",
+      "state": "success",
+      "target_url": "https://x.test/s/31"
+    },
+    {
+      "id": 32,
+      "context": "ci/deploy",
+      "state": "error",
+      "target_url": null
+    }
+  ]
+}

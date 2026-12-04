@@ -3,6 +3,9 @@ from scion_sdk.exceptions import require_auth
 
 from github_agent.api.api_client_base import BaseApiClient
 from github_agent.github_response_models import Response
+from github_agent.scm_records import ScmRefusal, checked
+
+MAX_REPLY_BODY = 65_536
 
 
 class Api(BaseApiClient):
@@ -193,6 +196,8 @@ class Api(BaseApiClient):
         Simpler than create_review_comment(in_reply_to=...) — no commit_id or
         path required.
         """
+        if len(body) > MAX_REPLY_BODY:
+            raise ScmRefusal("oversized", f"body is over {MAX_REPLY_BODY} characters")
         response = self._session.post(
             url=(
                 f"{self.url}/repos/{owner}/{repo}/pulls/{pull_number}/comments/"
@@ -201,6 +206,7 @@ class Api(BaseApiClient):
             json={"body": body},
             headers=self.headers,
         )
+        checked(response)
         response.raise_for_status()
         return Response(response=response, data=response.json())
 

@@ -877,6 +877,180 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
             ),
         ),
     ),
+    ToolUseContract(
+        "deliver-change-proposals",
+        description="Read, answer and land change proposals and repository file effects",
+        steps=(
+            ToolStep(
+                "github_get_pull_request",
+                params=("number", "owner", "repo"),
+                result=("result",),
+                refusals=(
+                    Refusal("not_found", "the named object does not exist"),
+                    Refusal("unauthorized", "the credential lacks repository read"),
+                ),
+            ),
+            ToolStep(
+                "github_list_pull_request_reviews",
+                params=("number", "owner", "page", "per_page", "repo"),
+                result=("result",),
+                refusals=(
+                    Refusal("not_found", "the named object does not exist"),
+                    Refusal("unauthorized", "the credential lacks repository read"),
+                ),
+            ),
+            ToolStep(
+                "github_list_pull_request_review_threads",
+                params=("after", "number", "owner", "repo"),
+                result=("result",),
+                refusals=(
+                    Refusal("not_found", "the named object does not exist"),
+                    Refusal("unauthorized", "the credential lacks repository read"),
+                    Refusal("transport_unavailable", "the GraphQL endpoint failed"),
+                ),
+            ),
+            ToolStep(
+                "github_resolve_review_thread",
+                params=("thread_id",),
+                result=("result",),
+                refusals=(
+                    Refusal("not_found", "the named object does not exist"),
+                    Refusal("unauthorized", "the credential lacks pull request write"),
+                ),
+            ),
+            ToolStep(
+                "github_create_review_comment_reply",
+                params=("body", "comment_id", "owner", "pull_number", "repo"),
+                result=("result",),
+                refusals=(
+                    Refusal("oversized", "the reply body is over 65,536 characters"),
+                    Refusal("not_found", "the named object does not exist"),
+                ),
+            ),
+            ToolStep(
+                "github_list_check_runs_for_ref",
+                params=("number", "owner", "page", "per_page", "ref", "repo"),
+                result=("result",),
+                refusals=(
+                    Refusal("not_found", "the named object does not exist"),
+                    Refusal("unauthorized", "the credential lacks repository read"),
+                ),
+            ),
+            ToolStep(
+                "github_get_combined_status_for_ref",
+                params=("number", "owner", "ref", "repo"),
+                result=("result",),
+                refusals=(
+                    Refusal("not_found", "the named object does not exist"),
+                    Refusal("unauthorized", "the credential lacks repository read"),
+                ),
+            ),
+            ToolStep(
+                "github_enable_pull_request_auto_merge",
+                params=(
+                    "approval_ref",
+                    "expected_head_sha",
+                    "merge_method",
+                    "number",
+                    "owner",
+                    "repo",
+                ),
+                result=("result",),
+                refusals=(
+                    Refusal(
+                        "approval_required", "the owner approval reference is missing"
+                    ),
+                    Refusal(
+                        "head_mismatch", "the head differs from the expected commit"
+                    ),
+                    Refusal("unauthorized", "the credential lacks pull request write"),
+                ),
+            ),
+            ToolStep(
+                "github_disable_pull_request_auto_merge",
+                params=("number", "owner", "repo"),
+                result=("result",),
+                refusals=(
+                    Refusal("not_found", "the named object does not exist"),
+                    Refusal("unauthorized", "the credential lacks pull request write"),
+                ),
+            ),
+            ToolStep(
+                "github_close_pull_request",
+                params=("confirm", "number", "owner", "repo"),
+                result=("result",),
+                refusals=(
+                    Refusal("not_found", "the named object does not exist"),
+                    Refusal("unauthorized", "the credential lacks pull request write"),
+                ),
+            ),
+            ToolStep(
+                "github_mark_pull_request_ready_for_review",
+                params=("number", "owner", "repo"),
+                result=("result",),
+                refusals=(
+                    Refusal("not_found", "the named object does not exist"),
+                    Refusal("unauthorized", "the credential lacks pull request write"),
+                ),
+            ),
+            ToolStep(
+                "github_list_notifications",
+                params=("page", "participating", "per_page", "since"),
+                result=("result",),
+                refusals=(
+                    Refusal("unauthorized", "the credential lacks notification read"),
+                    Refusal("deadline_exceeded", "the poll took over 30 seconds"),
+                ),
+            ),
+            ToolStep(
+                "github_normalize_scm_event",
+                params=("body", "headers"),
+                result=("result",),
+                refusals=(
+                    Refusal(
+                        "SCM_EVENT_UNSUPPORTED", "the event type has no feedback kind"
+                    ),
+                    Refusal(
+                        "SCM_SIGNATURE_INVALID", "the delivery signature is invalid"
+                    ),
+                ),
+            ),
+            ToolStep(
+                "github_repository_file_preview",
+                params=("change_set",),
+                result=("result",),
+                refusals=(
+                    Refusal(
+                        "OPERATION_UNAVAILABLE",
+                        "a seam of the file effect is not configured",
+                    ),
+                ),
+            ),
+            ToolStep(
+                "github_repository_file_apply",
+                params=("change_set",),
+                result=("result",),
+                refusals=(
+                    Refusal(
+                        "OPERATION_UNAVAILABLE",
+                        "a seam of the file effect is not configured",
+                    ),
+                    Refusal("BASE_STALE", "the target ref moved off the base revision"),
+                ),
+            ),
+            ToolStep(
+                "github_repository_file_reconcile",
+                params=("change_set",),
+                result=("result",),
+                refusals=(
+                    Refusal(
+                        "OPERATION_UNAVAILABLE",
+                        "a seam of the file effect is not configured",
+                    ),
+                ),
+            ),
+        ),
+    ),
 )
 
 LINKS: tuple[SurfaceLink, ...] = (
@@ -1114,6 +1288,29 @@ LINKS: tuple[SurfaceLink, ...] = (
         tools=("github_delete_content",),
         prompts=("github-mcp-operator",),
         skills=(),
+    ),
+    SurfaceLink(
+        "deliver-change-proposals",
+        tools=(
+            "github_close_pull_request",
+            "github_create_review_comment_reply",
+            "github_disable_pull_request_auto_merge",
+            "github_enable_pull_request_auto_merge",
+            "github_get_combined_status_for_ref",
+            "github_get_pull_request",
+            "github_list_check_runs_for_ref",
+            "github_list_notifications",
+            "github_list_pull_request_review_threads",
+            "github_list_pull_request_reviews",
+            "github_mark_pull_request_ready_for_review",
+            "github_normalize_scm_event",
+            "github_repository_file_apply",
+            "github_repository_file_preview",
+            "github_repository_file_reconcile",
+            "github_resolve_review_thread",
+        ),
+        prompts=("github-mcp-operator",),
+        skills=("github-agent-operations",),
     ),
 )
 

@@ -71,7 +71,39 @@ SCHEMA_MAPPINGS = {
             "status": "xsd:string",
             "tagName": "xsd:string",
         },
-        "ontology_class": "PipelineRun",
+        "ontology_class": "CheckRun",
+    },
+    "PullRequest": {
+        "fields": {
+            "additions": "xsd:integer",
+            "baseRef": "xsd:string",
+            "changedLines": "xsd:integer",
+            "deletions": "xsd:integer",
+            "headSha": "xsd:string",
+            "isDraft": "xsd:boolean",
+            "mergeableState": "xsd:string",
+            "number": "xsd:integer",
+            "state": "xsd:string",
+        },
+        "ontology_class": "PullRequest",
+    },
+    "Review": {
+        "fields": {
+            "commitSha": "xsd:string",
+            "reviewer": "xsd:string",
+            "reviewerKind": "xsd:string",
+            "state": "xsd:string",
+            "submittedAt": "xsd:dateTime",
+        },
+        "ontology_class": "Review",
+    },
+    "ReviewThread": {
+        "fields": {
+            "isResolved": "xsd:boolean",
+            "line": "xsd:integer",
+            "path": "xsd:string",
+        },
+        "ontology_class": "ReviewThread",
     },
     "Issue": {
         "fields": {

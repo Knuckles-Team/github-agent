@@ -1,0 +1,20 @@
+{
+  "event": "star",
+  "delivery": "d-star",
+  "payload": {
+    "action": "created",
+    "repository": {
+      "full_name": "o/r"
+    },
+    "sender": {
+      "login": "octo",
+      "id": 1,
+      "node_id": "U_1",
+      "avatar_url": "https://x.test/a",
+      "url": "https://api.test/users/octo",
+      "html_url": "https://x.test/octo",
+      "type": "User",
+      "site_admin": false
+    }
+  }
+}

@@ -85,18 +85,25 @@ class GraphQL:
         return self._gql.execute(query_str, variables, operation_name)
 
     def enable_pull_request_auto_merge(
-        self, pull_request_id: str, merge_method: str = "MERGE"
+        self,
+        pull_request_id: str,
+        merge_method: str = "MERGE",
+        expected_head_oid: str | None = None,
     ) -> dict[str, Any]:
         """Enable auto-merge on a pull request (no REST equivalent exists).
 
         ``pull_request_id`` is the PR's GraphQL node id; ``merge_method`` is one
-        of MERGE, SQUASH, or REBASE. Auto-merge queues the PR to merge once its
-        required status checks pass and approvals are satisfied.
+        of MERGE, SQUASH, or REBASE. ``expected_head_oid`` binds the arm to one
+        head commit: GitHub refuses it when the head moved. Auto-merge queues the
+        PR to merge once its required status checks pass and approvals are
+        satisfied.
         """
         mutation = """
-        mutation($pullRequestId: ID!, $mergeMethod: PullRequestMergeMethod!) {
+        mutation($pullRequestId: ID!, $mergeMethod: PullRequestMergeMethod!,
+                 $expectedHeadOid: GitObjectID) {
           enablePullRequestAutoMerge(
-            input: {pullRequestId: $pullRequestId, mergeMethod: $mergeMethod}
+            input: {pullRequestId: $pullRequestId, mergeMethod: $mergeMethod,
+                    expectedHeadOid: $expectedHeadOid}
           ) {
             pullRequest {
               number
@@ -107,7 +114,11 @@ class GraphQL:
         """
         return self.execute_gql(
             mutation,
-            {"pullRequestId": pull_request_id, "mergeMethod": merge_method.upper()},
+            {
+                "pullRequestId": pull_request_id,
+                "mergeMethod": merge_method.upper(),
+                "expectedHeadOid": expected_head_oid,
+            },
         )
 
     def disable_pull_request_auto_merge(self, pull_request_id: str) -> dict[str, Any]:
@@ -116,6 +127,68 @@ class GraphQL:
         mutation($pullRequestId: ID!) {
           disablePullRequestAutoMerge(input: {pullRequestId: $pullRequestId}) {
             pullRequest { number }
+          }
+        }
+        """
+        return self.execute_gql(mutation, {"pullRequestId": pull_request_id})
+
+    def review_threads(
+        self, owner: str, repo: str, number: int, after: str | None = None
+    ) -> dict[str, Any]:
+        """One page of 50 review threads of a pull request (GraphQL)."""
+        query = """
+        query($owner: String!, $repo: String!, $number: Int!, $after: String) {
+          repository(owner: $owner, name: $repo) {
+            pullRequest(number: $number) {
+              reviewThreads(first: 50, after: $after) {
+                pageInfo { hasNextPage endCursor }
+                nodes {
+                  id
+                  path
+                  line
+                  originalLine
+                  isResolved
+                  comments(first: 100) { nodes { id } }
+                }
+              }
+            }
+          }
+        }
+        """
+        return self.execute_gql(
+            query, {"owner": owner, "repo": repo, "number": number, "after": after}
+        )
+
+    def review_thread_state(self, thread_id: str) -> dict[str, Any]:
+        """Whether one review thread is resolved (GraphQL)."""
+        query = """
+        query($threadId: ID!) {
+          node(id: $threadId) {
+            ... on PullRequestReviewThread { id isResolved }
+          }
+        }
+        """
+        return self.execute_gql(query, {"threadId": thread_id})
+
+    def resolve_review_thread(self, thread_id: str) -> dict[str, Any]:
+        """Resolve one review thread (GraphQL ``resolveReviewThread``)."""
+        mutation = """
+        mutation($threadId: ID!) {
+          resolveReviewThread(input: {threadId: $threadId}) {
+            thread { id isResolved }
+          }
+        }
+        """
+        return self.execute_gql(mutation, {"threadId": thread_id})
+
+    def mark_pull_request_ready_for_review(
+        self, pull_request_id: str
+    ) -> dict[str, Any]:
+        """Mark a draft pull request ready for review (GraphQL)."""
+        mutation = """
+        mutation($pullRequestId: ID!) {
+          markPullRequestReadyForReview(input: {pullRequestId: $pullRequestId}) {
+            pullRequest { number isDraft }
           }
         }
         """

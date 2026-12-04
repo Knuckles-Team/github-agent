@@ -44,3 +44,19 @@ def test_no_mapping_has_a_null_ontology_class() -> None:
         if not mapping.ontology_class
     ]
     assert unmapped == []
+
+
+@pytest.mark.spec("CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R007.14")
+def test_delivery_records_map_to_shared_classes() -> None:
+    mappings = load_declaration("github_agent").schema_mappings
+    assert {
+        name: mappings[name].ontology_class
+        for name in ("PullRequest", "Review", "ReviewThread", "CheckRun")
+    } == {
+        "PullRequest": "PullRequest",
+        "Review": "Review",
+        "ReviewThread": "ReviewThread",
+        "CheckRun": "CheckRun",
+    }
+    for name in ("Review", "ReviewThread", "PullRequest"):
+        assert not re.search(rf"^:{name} a owl:Class", TTL, flags=re.M), name
