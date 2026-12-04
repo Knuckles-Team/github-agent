@@ -77,3 +77,24 @@ Run a GraphQL query or discover the schema for fleet-wide reads. Contract steps,
 
 1. `github_discover_graphql_schema`(; optional type_name)
 2. `github_graphql`(query; optional variables, operation_name)
+
+### deliver-change-proposals
+
+Read, answer and land change proposals and repository file effects. Contract steps, in order:
+
+1. `github_get_pull_request`(owner, repo, number)
+2. `github_list_pull_request_reviews`(owner, repo, number; optional page, per_page)
+3. `github_list_pull_request_review_threads`(owner, repo, number; optional after)
+4. `github_resolve_review_thread`(thread_id)
+5. `github_create_review_comment_reply`(owner, repo, pull_number, comment_id, body)
+6. `github_list_check_runs_for_ref`(owner, repo, ref; optional number, page, per_page)
+7. `github_get_combined_status_for_ref`(owner, repo, ref; optional number)
+8. `github_enable_pull_request_auto_merge`(owner, repo, number; optional approval_ref, expected_head_sha, merge_method) (needs the owner approval reference)
+9. `github_disable_pull_request_auto_merge`(owner, repo, number)
+10. `github_close_pull_request`(owner, repo, number; optional confirm) (pass confirm=true only after the person agrees)
+11. `github_mark_pull_request_ready_for_review`(owner, repo, number)
+12. `github_list_notifications`(; optional page, participating, per_page, since)
+13. `github_normalize_scm_event`(headers, body)
+14. `github_repository_file_preview`(change_set)
+15. `github_repository_file_apply`(change_set)
+16. `github_repository_file_reconcile`(change_set)
