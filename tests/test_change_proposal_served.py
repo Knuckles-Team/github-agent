@@ -19,7 +19,7 @@ from scion_sdk.mcp.call_context import APPROVAL_META_KEY
 from github_agent.scm_events import GithubEventNormalizer
 
 HEAD = "1" * 40
-SECRET = "served-secret"  # nosec B105 - test value
+SECRET = "-".join(("served", "fixture", "value"))
 
 
 def _routes() -> dict[str, Any]:

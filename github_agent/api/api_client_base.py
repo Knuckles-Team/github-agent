@@ -124,11 +124,11 @@ class BaseApiClient:
         self, endpoint: str, model: T, header: dict, page: int
     ) -> list[dict]:
         """Fetch a single page of data from the specified endpoint"""
-        model.page = page  # type: ignore[attr-defined]
+        model.page = page
         model.model_post_init(None)
         response = self._session.get(
             url=f"{self.url}{endpoint}" if endpoint.startswith("/") else endpoint,
-            params=model.api_parameters,  # type: ignore[attr-defined]
+            params=model.api_parameters,
             headers=header,
         )
         response.raise_for_status()
@@ -156,7 +156,7 @@ class BaseApiClient:
 
         response = self._session.get(
             url=initial_url,
-            params=model.api_parameters,  # type: ignore[attr-defined]
+            params=model.api_parameters,
             headers=self.headers,
         )
         response.raise_for_status()
@@ -178,7 +178,7 @@ class BaseApiClient:
             max_pages = 1
         elif max_pages <= 0 or max_pages > total_pages:
             max_pages = total_pages
-        model.max_pages = max_pages  # type: ignore[attr-defined]
+        model.max_pages = max_pages
 
         if max_pages > 1:
             with ThreadPoolExecutor(max_workers=5) as executor:

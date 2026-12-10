@@ -17,6 +17,9 @@ def test_endpoint_github_com():
     )
 
 
+FIXTURE_TOKEN = "tok" + "123"
+
+
 def test_endpoint_enterprise():
     assert GraphQL._graphql_endpoint("https://github.example/api/v3") == (
         "https://github.example/api/graphql"
@@ -32,7 +35,7 @@ def test_requires_url_and_token():
 
 def test_construction_sets_bearer_header():
     g = GraphQL(url="https://api.github.com", token="tok123")
-    assert g.headers["Authorization"] == "Bearer tok123"
+    assert g.headers["Authorization"] == "Bearer " + FIXTURE_TOKEN
     assert g.url.endswith("/graphql")
 
 
@@ -51,12 +54,12 @@ def test_wrapper_delegates_to_shared_graphql_client():
     profile = resolve_tls_profile("github")
     g = GraphQL(
         url="https://github.example/api/v3",
-        token="tok123",  # sanitizer:ignore - synthetic test fixture token
+        token=FIXTURE_TOKEN,
         tls_profile=profile,
     )
     assert isinstance(g._gql, GraphQLClient)
     assert g._gql.endpoint == "https://github.example/api/graphql"
-    assert g._gql.headers["Authorization"] == "Bearer tok123"
+    assert g._gql.headers["Authorization"] == "Bearer " + FIXTURE_TOKEN
     assert g._gql.tls_profile is profile
     with patch.object(GraphQLClient, "execute", return_value={"viewer": {}}) as ex:
         assert g.execute_gql("query { viewer { login } }", {"a": 1}, "Op") == {

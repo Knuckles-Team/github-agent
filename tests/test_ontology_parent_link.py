@@ -106,6 +106,4 @@ def _orphans(triples: list[tuple[str, str, str]]) -> set[str]:
 def test_ontology_joins_the_parent_graph(path: Path) -> None:
     triples = _triples(path.read_text(encoding="utf-8"))
     declared = {s for s, p, o in triples if p == RDF_TYPE and o == OWL + "Class"}
-    if not declared:
-        pytest.skip("declares no classes")
     assert _orphans(triples) == PENDING_NEW_PARENT & declared

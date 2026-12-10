@@ -192,7 +192,7 @@ class Api(BaseApiClient):
     def _gql(self, call, *args, **kwargs):
         try:
             return call(*args, **kwargs)
-        except Exception as error:  # noqa: BLE001 - typed refusal for every failure
+        except Exception as error:  # typed refusal for every failure
             raise classify_failure(error) from error
 
     @require_auth
