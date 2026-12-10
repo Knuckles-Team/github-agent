@@ -83,7 +83,7 @@ def _dig(data: Mapping[str, Any], *path: str) -> Any:
     for key in path:
         if not isinstance(data, Mapping):
             return None
-        data = data.get(key)  # type: ignore[assignment]
+        data = data.get(key)
     return data
 
 

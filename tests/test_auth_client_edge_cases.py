@@ -50,7 +50,7 @@ def test_api_client_init_edge_cases():
         assert api_profiled.tls_profile.verify_enabled is True
 
         # 4. Omitted token warning
-        with patch("github_agent.api_client.logger.warning") as mock_warn:
+        with patch("github_agent.api.api_client_base.logger.warning") as mock_warn:
             Api(token=None)
             mock_warn.assert_called_with("No token provided for GitHub API")
 
@@ -81,7 +81,7 @@ def test_api_client_auth_errors():
         "requests.Session.get",
         side_effect=requests.exceptions.RequestException("connection timed out"),
     ):
-        with patch("github_agent.api_client.logger.error") as mock_err:
+        with patch("github_agent.api.api_client_base.logger.error") as mock_err:
             Api(token="any-token")
             mock_err.assert_called_with(
                 "Operation failed: error_type=%s", "RequestException"

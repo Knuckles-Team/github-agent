@@ -24,7 +24,7 @@ github-mcp = "github_agent.mcp_server:mcp_server"
 mcp = [ ]
 all = [ ]
 test = [
-    "pytest-xdist>=3.8.0", "pytest>=9.2.0", "pytest-asyncio>=1.5.0",]
+    "pytest-xdist>=3.8.0", "pytest>=9.2.0", "pytest-asyncio>=1.5.0", "rdflib>=7.6.0",]
 
 # The one declared connector identity: the fleet name (SCION-CONNECTOR-CONTROL-R071).
 [project.entry-points."scion_sdk.connector"]

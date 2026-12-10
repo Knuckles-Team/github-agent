@@ -12,29 +12,17 @@ from github_agent.api_client import Api
 @pytest.fixture(autouse=True)
 def mock_response_models():
     mocks = [
-        ("github_agent.api_client.Repository", lambda **k: MagicMock()),
         ("github_agent.api.api_client_repos.Repository", lambda **k: MagicMock()),
-        ("github_agent.api_client.Commit", lambda **k: MagicMock()),
         ("github_agent.api.api_client_commits.Commit", lambda **k: MagicMock()),
-        ("github_agent.api_client.Branch", lambda **k: MagicMock()),
         ("github_agent.api.api_client_branches.Branch", lambda **k: MagicMock()),
-        ("github_agent.api_client.Content", lambda **k: MagicMock()),
         ("github_agent.api.api_client_contents.Content", lambda **k: MagicMock()),
-        ("github_agent.api_client.Issue", lambda **k: MagicMock()),
         ("github_agent.api.api_client_issues.Issue", lambda **k: MagicMock()),
-        ("github_agent.api_client.PullRequest", lambda **k: MagicMock()),
         ("github_agent.api.api_client_pulls.PullRequest", lambda **k: MagicMock()),
-        ("github_agent.api_client.SearchResult", lambda **k: MagicMock()),
         ("github_agent.api.api_client_search.SearchResult", lambda **k: MagicMock()),
-        ("github_agent.api_client.Collaborator", lambda **k: MagicMock()),
         ("github_agent.api.api_client_repos.Collaborator", lambda **k: MagicMock()),
-        ("github_agent.api_client.Workflow", lambda **k: MagicMock()),
         ("github_agent.api.api_client_workflows.Workflow", lambda **k: MagicMock()),
-        ("github_agent.api_client.WorkflowRun", lambda **k: MagicMock()),
         ("github_agent.api.api_client_workflows.WorkflowRun", lambda **k: MagicMock()),
-        ("github_agent.api_client.Release", lambda **k: MagicMock()),
         ("github_agent.api.api_client_releases.Release", lambda **k: MagicMock()),
-        ("github_agent.api_client.User", lambda **k: MagicMock()),
         ("github_agent.api.api_client_orgs.User", lambda **k: MagicMock()),
     ]
     with ExitStack() as stack:

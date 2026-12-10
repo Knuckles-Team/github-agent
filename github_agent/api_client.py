@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-from github_agent.api.api_client_base import logger  # noqa: F401
 from github_agent.api.api_client_branches import Api as BranchesApi
 from github_agent.api.api_client_comments import Api as CommentsApi
 from github_agent.api.api_client_commits import Api as CommitsApi
@@ -14,28 +13,6 @@ from github_agent.api.api_client_releases import Api as ReleasesApi
 from github_agent.api.api_client_repos import Api as ReposApi
 from github_agent.api.api_client_search import Api as SearchApi
 from github_agent.api.api_client_workflows import Api as WorkflowsApi
-from github_agent.github_response_models import (  # noqa: F401
-    Branch,
-    Collaborator,
-    Commit,
-    Content,
-    Issue,
-    Organization,
-    OrganizationMembership,
-    OrganizationSummary,
-    PagesAlreadyEnabled,
-    PagesBuild,
-    PagesBuildRequest,
-    PagesNotEnabled,
-    PagesSite,
-    PullRequest,
-    Release,
-    Repository,
-    SearchResult,
-    User,
-    Workflow,
-    WorkflowRun,
-)
 
 
 class Api(

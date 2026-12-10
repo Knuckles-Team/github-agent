@@ -58,7 +58,7 @@ class GithubEventNormalizer:
         return ScmFeedbackEvent(
             event_id=delivery,
             provider=PROVIDER,
-            kind=kind,  # type: ignore[arg-type]
+            kind=kind,
             proposal=to_change_proposal_ref(self._with_repository(pull, payload)),
             actor=str(sender.get("login") or "unknown"),
             actor_kind="automated" if sender.get("type") == "Bot" else "person",
