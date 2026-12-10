@@ -1,5 +1,7 @@
 # CONN-GITHUB-AGENT-TRANSPORT-TLS — Transport trust comes from the SDK TLS profile
 
+Part: conn.infra.github-agent — github-agent
+
 Owner: github-agent. Cross-repo IDs: `SCION-CONNECTOR-CONTROL-R017`, `SCION-CENTRALIZED-CAPABILITIES-R008`.
 
 ## Purpose and user stories

@@ -1,5 +1,7 @@
 # CONN-GITHUB-AGENT-CONNECTOR-IDENTITY — The connector is filed under its fleet name
 
+Part: conn.infra.github-agent — github-agent
+
 Owner: github-agent. Cross-repo IDs: `SCION-CONNECTOR-CONTROL-R071`, `PIPE-GATES-R010`.
 
 ## Purpose and user stories
