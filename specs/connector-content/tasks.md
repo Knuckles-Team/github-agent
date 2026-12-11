@@ -27,3 +27,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T021 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R007.14 Map delivery records to the shared ontology classes.
 - [ ] T022 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R007.15 Hot-path proof: served change-proposal tools.
 - [ ] T023 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R008 Destructive operations use the SDK's one declaration and guard.
+- [x] T024 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R009 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.

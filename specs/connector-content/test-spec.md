@@ -27,3 +27,13 @@ Governing spec: [spec.md](spec.md).
 | T-021 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R007.14` | `tests/test_cq_paths.py::test_delivery_records_map_to_shared_classes` | Map delivery records to the shared ontology classes. |
 | T-022 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R007.15` | `tests/test_change_proposal_served.py::test_served_tools_and_normalizer_round_trip` | Hot-path proof: served change-proposal tools. |
 | T-023 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R008` | `tests/test_destructive_declaration.py::test_declared_and_classified_operations_are_destructive_tools_that_ask_first` | Each declared tool has `destructiveHint` true and a `confirm` argument and none has `allow_destructive`; an unconfirmed call sends no request. |
+
+## Row test entries
+
+- `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R009`: `tests/test_scion_0_16.py::test_the_scion_sdk_0_16_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.16.0,<0.17, reads uv.lock for a resolved 0.16.x scion-sdk, and imports the SDK RefusalError the served refusals ride on.
+
+## Failure modes
+
+| Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
+|---|---|---|---|---|---|---|---|---|
+| `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R009` | n/a: the row reads a manifest and a lock, it takes no input | n/a: the dependency set is fixed by pyproject.toml | n/a: resolution is single-threaded at build time | n/a: the manifest and the lock resolve whole or not at all | n/a: reading them is a pure read | n/a: no I/O beyond the local files | n/a: the row holds no credential | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R009` (the bound test fails when a pin leaves the 0.16 line or the lock resolves another line) |
