@@ -106,7 +106,10 @@ def main() -> int:
     # Validate the path is within the current working directory to prevent path traversal
     cwd = Path.cwd().resolve()
     if not str(repo_path).startswith(str(cwd)):
-        print("Error: repository path must be within the current working directory.", file=sys.stderr)
+        print(
+            "Error: repository path must be within the current working directory.",
+            file=sys.stderr,
+        )
         return 1
     if not repo_path.is_dir():
         print(f"Error: {repo_path} is not a valid directory.", file=sys.stderr)
