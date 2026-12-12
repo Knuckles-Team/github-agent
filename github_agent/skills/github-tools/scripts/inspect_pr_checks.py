@@ -102,7 +102,16 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
-    repo_root = find_git_root(Path(args.repo))
+    repo_path = Path(args.repo).resolve()
+    # Validate the path is within the current working directory to prevent path traversal
+    cwd = Path.cwd().resolve()
+    if not str(repo_path).startswith(str(cwd)):
+        print("Error: repository path must be within the current working directory.", file=sys.stderr)
+        return 1
+    if not repo_path.is_dir():
+        print(f"Error: {repo_path} is not a valid directory.", file=sys.stderr)
+        return 1
+    repo_root = find_git_root(repo_path)
     if repo_root is None:
         print("Error: not inside a Git repository.", file=sys.stderr)
         return 1

@@ -89,6 +89,7 @@ class BaseApiClient:
 
         self.tls_profile = tls_profile or resolve_tls_profile("github")
         self._session = self.tls_profile.configure_requests_session(requests.Session())
+        self._session.timeout = 30  # type: ignore[attr-defined]
         _adapter = _TimeoutAdapter(_default_timeout())
         self._session.mount("https://", _adapter)
         self._session.mount("http://", _adapter)
