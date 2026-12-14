@@ -6,7 +6,7 @@ import pytest
 from scion_sdk.ingest.live_declaration import load_declaration
 from scion_sdk.links import get_contract, key_node_id, normalize_key
 
-from tests.link_harness import run_source
+from tests.link_harness import run_source, served_sources
 
 pytestmark = pytest.mark.spec("CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R011")
 
@@ -74,3 +74,20 @@ def test_a_missing_address_emits_no_edge_and_no_refusal() -> None:
     run = run_source(_repository_source(), [_repository(1, ""), _repository(2, None)])
     assert run.edges("hasLinkKey") == []
     assert run.report.link_refusals == 0
+
+
+def test_a_host_outside_the_forge_hosts_is_refused() -> None:
+    run = run_source(
+        _repository_source(),
+        [_repository(1, "https://example.test/acme/widgets")],
+    )
+    assert run.edges("hasLinkKey") == []
+    assert run.report.link_refusals == 1
+
+
+def test_the_served_resource_carries_the_anchor_edge() -> None:
+    served = served_sources("github_agent")["github-repositories"]
+    assert served.record_type == "repository"
+    assert [(e.contract, e.role, e.target_field) for e in served.edges] == [
+        (CONTRACT, "anchor", "html_url")
+    ]

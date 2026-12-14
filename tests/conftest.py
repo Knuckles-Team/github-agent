@@ -93,3 +93,9 @@ def mock_env(monkeypatch):
     """Set standard test environment variables."""
     monkeypatch.setenv("GITHUB_URL", "https://test.example.com")
     monkeypatch.setenv("GITHUB_TOKEN", "test-token-12345")
+
+
+@pytest.fixture(autouse=True)
+def _forge_hosts(monkeypatch):
+    """Repository link keys need the tenant's forge hosts (LINK_FORGE_HOSTS)."""
+    monkeypatch.setenv("LINK_FORGE_HOSTS", "github.com")

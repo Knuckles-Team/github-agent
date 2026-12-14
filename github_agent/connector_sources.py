@@ -13,7 +13,7 @@ SOURCES = (
     source_meta(
         tool="github_get_repositories",
         source_id="github-repositories",
-        record_type="Repository",
+        record_type="repository",
         id_field="id",
         cursor_field="updated_at",
         page_param="page",
