@@ -48,31 +48,6 @@ The platform delivers a spec row as a pull request on its own. It reads reviews,
 - **SC-002**: The arm tool refuses in 100% of calls without an approval reference. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R007.8`.
 - **SC-003**: Each supported webhook maps to exactly one feedback kind. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R007.13`.
 
-## Cross-connector use cases
-
-The GitHub repository records join with the classes other fleet connectors serve through the shared repository key node of the secret-repo-reference link contract. Each competency question joins this connector's classes with the classes served by at least two other fleet connectors.
-
-### CQ-1 Which repositories have a secret mount in openbao-mcp and a firing alert in lgtm-mcp?
-
-- Join keys: the repository key `repository:{host}/{owner}/{name}` minted by the contract's normalizer from each connector's own repository field
-- OWL: Repository hasLinkKey the shared key node; SecretMount securesRepository and Alert securesRepository, both sub-properties of core:securesRepository, reach the same node
-- SHACL: every Repository carries at most one repository key node and its key matches the repository pattern
-- UQL: SELECT ?r ?m ?a WHERE { ?r a core:Repository ; core:hasLinkKey ?k . ?m core:securesRepository ?k . ?a core:securesRepository ?k }
-
-### CQ-2 Which repositories hold a credential item in vaultwarden-mcp and a secret mount in openbao-mcp?
-
-- Join keys: the repository key shared by Repository, VaultwardenCardItem and SecretMount
-- OWL: Repository hasLinkKey the shared key node; VaultwardenCardItem securesRepository and SecretMount securesRepository reach it
-- SHACL: a key node reached by a reference has exactly one anchor Repository
-- UQL: SELECT ?r ?i ?m WHERE { ?r core:hasLinkKey ?k . ?i core:securesRepository ?k . ?m core:securesRepository ?k }
-
-### CQ-3 Which open issues belong to repositories that lgtm-mcp alerts concern and openbao-mcp mounts serve?
-
-- Join keys: the repository key, joined to the issue through its repository
-- OWL: Issue belongsToRepository core:Repository; Repository hasLinkKey the key node that Alert and SecretMount reference
-- SHACL: every Issue names exactly one repository
-- UQL: SELECT ?i ?a WHERE { ?i core:belongsToRepository ?r . ?r core:hasLinkKey ?k . ?a core:securesRepository ?k }
-
 ## Assumptions
 
 - The SDK provides the change-proposal records, the normalizer protocol and the approval flag of `SCION-SCM`.
