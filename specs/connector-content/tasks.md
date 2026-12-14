@@ -27,7 +27,7 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T021 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R007.14 Map delivery records to the shared ontology classes.
 - [ ] T022 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R007.15 Hot-path proof: served change-proposal tools.
 - [ ] T023 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R008 Destructive operations use the SDK's one declaration and guard.
-- [x] T024 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R009 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
+- [x] T024 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R009 Serve the scion-sdk 0.17 line: move the pin, relock, and bind the test.
 - [ ] T025 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R010.1 Regenerate the client and the served surface from the pinned GitHub REST API OpenAPI description so the `actions` group's 187 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_actions_is_served` (planned).
 - [ ] T026 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R010.2 Regenerate the client and the served surface from the pinned GitHub REST API OpenAPI description so the `activity` group's 34 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_activity_is_served` (planned).
 - [ ] T027 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R010.3 Regenerate the client and the served surface from the pinned GitHub REST API OpenAPI description so the `agent-automations` group's 20 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_agent_automations_is_served` (planned).
@@ -75,3 +75,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T069 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R010.45 Regenerate the client and the served surface from the pinned GitHub REST API OpenAPI description so the `teams` group's 31 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_teams_is_served` (planned).
 - [ ] T070 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R010.46 Regenerate the client and the served surface from the pinned GitHub REST API OpenAPI description so the `users` group's 55 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_users_is_served` (planned).
 - [ ] T071 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R010.47 Regenerate the client and the served surface from the pinned OpenAPI description so the 2 method-mismatched bindings use the universe's methods; bound test `tests/test_surface_contracts.py::test_method_mismatches_are_reconciled` (planned).
+- [ ] T072 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R011 Name the repository source anchor edge to the repository key node and bind the tests.
