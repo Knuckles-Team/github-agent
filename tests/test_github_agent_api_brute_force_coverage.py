@@ -190,7 +190,11 @@ def test_mcp_server_coverage():
             api = mock_gc.return_value
             api.get_repositories.return_value = MagicMock(data=[])
 
-            mcp_data = get_mcp_instance()
+            with patch(
+                "sys.argv",
+                ["github-mcp", "--transport", "stdio", "--auth-type", "none"],
+            ):
+                mcp_data = get_mcp_instance()
             mcp = mcp_data[0] if isinstance(mcp_data, tuple) else mcp_data
 
             async def run_tools():

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from unittest.mock import patch
 
 import pytest
 from mcp.shared.exceptions import MCPError
@@ -181,7 +182,11 @@ def test_arm_needs_approval_ref_and_matching_head(monkeypatch):
     ]
 
     async def served() -> None:
-        async with Client(get_mcp_instance()[0]) as client:
+        with patch(
+            "sys.argv", ["github-mcp", "--transport", "stdio", "--auth-type", "none"]
+        ):
+            server = get_mcp_instance()[0]
+        async with Client(server) as client:
             tool = {t.name: t for t in await client.list_tools()}[
                 "github_enable_pull_request_auto_merge"
             ]
@@ -242,7 +247,11 @@ def test_close_pull_request_is_destructive_and_idempotent(monkeypatch):
     assert transport.writes == []
 
     async def hint() -> bool:
-        async with Client(get_mcp_instance()[0]) as client:
+        with patch(
+            "sys.argv", ["github-mcp", "--transport", "stdio", "--auth-type", "none"]
+        ):
+            server = get_mcp_instance()[0]
+        async with Client(server) as client:
             tool = {t.name: t for t in await client.list_tools()}[
                 "github_close_pull_request"
             ]
