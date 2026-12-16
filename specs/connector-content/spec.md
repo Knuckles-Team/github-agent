@@ -93,3 +93,5 @@ Non-goals: the webhook route and admission (arbora), merge verdicts and delivery
 | Label | Rows | Design section | Test |
 |---|---|---|---|
 | FR-005 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R007` | plan.md "Change-proposal tools" | `tests/test_change_proposal_served.py::test_served_tools_and_normalizer_round_trip` |
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R014; it resolves against pipelines' main when its hosting PR merges).
