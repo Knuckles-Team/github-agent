@@ -165,7 +165,8 @@ def test_combined_status_maps_each_context(monkeypatch):
 def test_arm_needs_approval_ref_and_matching_head(monkeypatch):
     from fastmcp import Client
 
-    from github_agent.mcp_server import OWNER_APPROVAL_OPERATIONS, get_mcp_instance
+    from github_agent.mcp_server import OWNER_APPROVAL_OPERATIONS
+    from tests.served_support import served_mcp
 
     assert "enable_pull_request_auto_merge" in OWNER_APPROVAL_OPERATIONS
     graphql = FakeGraphQL()
@@ -181,7 +182,7 @@ def test_arm_needs_approval_ref_and_matching_head(monkeypatch):
     ]
 
     async def served() -> None:
-        async with Client(get_mcp_instance()[0]) as client:
+        async with Client(served_mcp()) as client:
             tool = {t.name: t for t in await client.list_tools()}[
                 "github_enable_pull_request_auto_merge"
             ]
@@ -226,7 +227,7 @@ def test_disarm_is_idempotent_and_needs_no_approval(monkeypatch):
 def test_close_pull_request_is_destructive_and_idempotent(monkeypatch):
     from fastmcp import Client
 
-    from github_agent.mcp_server import get_mcp_instance
+    from tests.served_support import served_mcp
 
     closed = load("pull_closed.json")
     api, transport = make_api(
@@ -242,7 +243,7 @@ def test_close_pull_request_is_destructive_and_idempotent(monkeypatch):
     assert transport.writes == []
 
     async def hint() -> bool:
-        async with Client(get_mcp_instance()[0]) as client:
+        async with Client(served_mcp()) as client:
             tool = {t.name: t for t in await client.list_tools()}[
                 "github_close_pull_request"
             ]

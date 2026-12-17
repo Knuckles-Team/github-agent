@@ -16,18 +16,9 @@ pytestmark = pytest.mark.spec("CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R001")
 
 
 def _server():
-    from unittest.mock import patch
+    from tests.served_support import served_mcp
 
-    from fastmcp import FastMCP
-
-    module = importlib.import_module("github_agent.mcp_server")
-    with patch(
-        "sys.argv", ["github-mcp", "--transport", "stdio", "--auth-type", "none"]
-    ):
-        result = module.get_mcp_instance()
-    if isinstance(result, FastMCP):
-        return result
-    return next(value for value in result if isinstance(value, FastMCP))
+    return served_mcp()
 
 
 async def _listings():

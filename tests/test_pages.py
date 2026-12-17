@@ -332,9 +332,9 @@ def make_pages_client():
 
 
 async def get_github_repos_tool():
-    from github_agent.mcp_server import get_mcp_instance
+    from tests.served_support import served_mcp
 
-    mcp = get_mcp_instance(action_dispatch=True)[0]
+    mcp = served_mcp()
     if inspect.iscoroutinefunction(mcp.list_tools):
         tools = await mcp.list_tools()
     else:

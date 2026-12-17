@@ -21,19 +21,13 @@ warnings.filterwarnings("ignore", message=".*urllib3.*or chardet.*")
 warnings.filterwarnings("ignore", message=".*urllib3.*or charset_normalizer.*")
 
 import logging
-import sys
-from pathlib import Path
 from typing import Any
 
-from scion_sdk.config import load_config
+from scion_sdk.connector import run as run_connector
 from scion_sdk.connector_identity import connector_version
 from scion_sdk.mcp.concurrency import run_blocking
-from scion_sdk.mcp.content import ConnectorContent
 from scion_sdk.mcp.destructive import guard_destructive
-from scion_sdk.mcp.server import create_mcp_server
-from scion_sdk.mcp.tool_surface import register_tool_surface
 
-from github_agent.api_client import Api
 from github_agent.auth import (
     get_client,
     get_graphql_client,
@@ -440,57 +434,9 @@ TOOL_REGISTRY = [
 ]
 
 
-def get_mcp_instance() -> tuple[Any, Any, Any, Any, Any]:
-    """Build the server: one typed tool per GitHub API operation."""
-    load_config()
-    args, mcp, middlewares = create_mcp_server(
-        name="Github MCP",
-        version=__version__,
-        instructions="Github MCP Server - Manage your repositories, issues, and pull requests.",
-        content=ConnectorContent.for_package(
-            "github_agent",
-            Path(__file__).resolve().parent,
-            __version__,
-        ),
-    )
-
-    registered_tags = register_tool_surface(
-        mcp,
-        client_cls=Api,
-        get_client=get_client,
-        service="github-agent",
-        tool_registry=TOOL_REGISTRY,
-        manifest=[
-            {"method": method, "owner_approval_required": True}
-            for method in OWNER_APPROVAL_OPERATIONS
-        ],
-    )
-
-    for mw in middlewares:
-        mcp.add_middleware(mw)
-
-    tools_dict = (
-        mcp._tools
-        if hasattr(mcp, "_tools")
-        else mcp.get_tools()
-        if hasattr(mcp, "get_tools")
-        else {}
-    )
-    imported_tools = list(tools_dict.keys())
-    return mcp, args, middlewares, registered_tags, imported_tools
-
-
 def mcp_server() -> None:
-    mcp, args, middlewares, registered_tags, imported_tools = get_mcp_instance()
-    print(f"Starting GitHub Agent MCP v{__version__}", file=sys.stderr)
-
-    if args.transport == "stdio":
-        mcp.run(transport="stdio")
-    elif args.transport == "streamable-http":
-        mcp.run(transport="streamable-http", host=args.host, port=args.port)
-    else:
-        logger.error(f"Unsupported transport: {args.transport}")
-        sys.exit(1)
+    """Console-script entry point: the packaged connector's one server, on the selected transport."""
+    run_connector("github_agent")
 
 
 if __name__ == "__main__":

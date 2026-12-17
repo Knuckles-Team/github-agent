@@ -179,7 +179,7 @@ def _synthesize_mcp_tool_params(tool: Any) -> dict[str, str]:
 def test_mcp_server_coverage():
     from fastmcp.server.middleware.rate_limiting import RateLimitingMiddleware
 
-    from github_agent.mcp_server import get_mcp_instance
+    from tests.served_support import served_mcp
 
     async def mock_on_request(self, context, call_next):
         return await call_next(context)
@@ -190,8 +190,7 @@ def test_mcp_server_coverage():
             api = mock_gc.return_value
             api.get_repositories.return_value = MagicMock(data=[])
 
-            mcp_data = get_mcp_instance()
-            mcp = mcp_data[0] if isinstance(mcp_data, tuple) else mcp_data
+            mcp = served_mcp()
 
             async def run_tools():
                 tool_objs = (

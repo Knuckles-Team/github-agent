@@ -52,7 +52,7 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 
 ## Production caller chain
 
-1. `CONN-GITHUB-AGENT-CONNECTOR-IDENTITY-R001`: console_script github-mcp -> github_agent/mcp_server.py::mcp_server (L3692) -> get_mcp_instance (L3658) -> create_mcp_server with ConnectorContent.for_package('github_agent', ...); the scion_sdk.connector entry point is github_agent::connector (__init__.py L10).
+1. `CONN-GITHUB-AGENT-CONNECTOR-IDENTITY-R001`: console_script github-mcp -> github_agent/mcp_server.py::mcp_server -> scion_sdk.connector.run('github_agent') -> build_server over github_agent::connector (ConnectorContent.for_package('github_agent', ...)); the scion_sdk.connector entry point is github_agent::connector (__init__.py L10).
 2. `CONN-GITHUB-AGENT-CONNECTOR-IDENTITY-R002`: github_agent/auth.py::get_client (L117) -> github_agent/github_gql.py::GraphQL (L13) -> execute_gql (L74) -> scion_sdk.transports.graphql.GraphQLClient.execute.
 
 ## Cross-repo seams
