@@ -81,3 +81,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T075 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R014 GitHub release manager agent.
 - [ ] T076 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R015 GitHub repository administrator agent.
 - [ ] T077 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R016 GitHub triage lead agent.
+- [ ] T078 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R017 The connector declares what it provides to the core.
