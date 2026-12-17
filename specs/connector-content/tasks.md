@@ -27,7 +27,7 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T021 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R007.14 Map delivery records to the shared ontology classes.
 - [ ] T022 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R007.15 Hot-path proof: served change-proposal tools.
 - [ ] T023 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R008 Destructive operations use the SDK's one declaration and guard.
-- [x] T024 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R009 Serve the scion-sdk 0.17 line: move the pin, relock, and bind the test.
+- [x] T024 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R009 Run on the scion-sdk the connector declares: bind the installed-version test.
 - [ ] T025 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R010.1 Regenerate the client and the served surface from the pinned GitHub REST API OpenAPI description so the `actions` group's 187 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_actions_is_served` (planned).
 - [ ] T026 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R010.2 Regenerate the client and the served surface from the pinned GitHub REST API OpenAPI description so the `activity` group's 34 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_activity_is_served` (planned).
 - [ ] T027 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R010.3 Regenerate the client and the served surface from the pinned GitHub REST API OpenAPI description so the `agent-automations` group's 20 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_agent_automations_is_served` (planned).
