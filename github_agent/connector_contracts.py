@@ -1385,3 +1385,12 @@ ROLES: tuple[BusinessRole, ...] = (
         ),
     ),
 )
+
+#: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
+#: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
+EFFECTS = {
+    "github_discover_graphql_schema": "read",
+    "github_graphql": "destructive",
+    "github_ingest_pipelines": "write",
+    "github_ingest_repos": "write",
+}
