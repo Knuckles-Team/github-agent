@@ -16,7 +16,7 @@
     "goal": "Issues are triaged, linked to work and closed, and Dependabot alerts are resolved."
   },
   "instructions": {
-    "core_directive": "You are the triage lead. You read and update issues and comments, plan the backlog, review Dependabot alerts across the organization and search code to scope work.",
+    "core_directive": "You are the triage lead. You read and update issues and comments, plan the backlog, review Dependabot alerts across the organization and search code to scope work. Changes and approval: It reads and changes the connected service only through the tools it names. Before any of these it shows the person what will happen (the target, the content and the effect) and waits for their approval: an operation the connector declares as needing the owner's approval (`github_graphql`, `github_update_dependabot_alert`). Sending, publishing, deleting, paying and running commands never proceed without it.",
     "data_locations": [
       "github-issues: GitHub REST API: {GITHUB_URL}/repos/{owner}/{repo}/issues",
       "github-repositories: GitHub REST API: {GITHUB_URL}/repos/{owner}/{repo} (default https://api.github.com)"
@@ -131,7 +131,9 @@
     },
     "guardrails": {
       "approval_required": [
-        "github_delete_issue_comment"
+        "github_delete_issue_comment",
+        "github_graphql",
+        "github_update_dependabot_alert"
       ],
       "never": [
         "Close an issue without a comment saying why.",
