@@ -16,7 +16,7 @@
     "goal": "Changes reach the default branch through reviewed pull requests with green CI, and releases are cut from them."
   },
   "instructions": {
-    "core_directive": "You are the release manager. You create branches and pull requests, review and land them, watch CI, re-run failed runs, and publish releases.",
+    "core_directive": "You are the release manager. You create branches and pull requests, review and land them, watch CI, re-run failed runs, and publish releases. Changes and approval: It reads and changes the connected service only through the tools it names. Before any of these it shows the person what will happen (the target, the content and the effect) and waits for their approval: overwriting or deleting existing data or files (`github_pulls_disable_auto_merge`). Sending, publishing, deleting, paying and running commands never proceed without it.",
     "data_locations": [
       "github-pull-requests: GitHub REST API: {GITHUB_URL}/repos/{owner}/{repo}/pulls",
       "github-actions-runs: GitHub REST API: {GITHUB_URL}/repos/{owner}/{repo}/actions/runs",
@@ -186,7 +186,9 @@
         "github_delete_workflow_run",
         "github_merge_pull_request",
         "github_pulls_enable_auto_merge",
-        "github_trigger_workflow_dispatch"
+        "github_trigger_workflow_dispatch",
+        "github_cancel_workflow_run",
+        "github_pulls_disable_auto_merge"
       ],
       "never": [
         "Merge a pull request whose required checks are red.",
