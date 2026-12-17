@@ -41,12 +41,20 @@ The platform delivers a spec row as a pull request on its own. It reads reviews,
 - **FR-003**: The connector declares its ingest sources and access contracts. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R003`, `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R005`.
 - **FR-004**: The connector applies one conditional repository file effect. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R006`.
 - **FR-005**: The connector serves one tool per change-proposal operation and a webhook normalizer. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R007`.
+- **FR-006**: GitHub operator agent. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R013`.
+- **FR-007**: GitHub release manager agent. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R014`.
+- **FR-008**: GitHub repository administrator agent. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R015`.
+- **FR-009**: GitHub triage lead agent. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R016`.
 
 ## Success Criteria
 
 - **SC-001**: Each of the twelve change-proposal operations has exactly one served tool. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R007.15`.
 - **SC-002**: The arm tool refuses in 100% of calls without an approval reference. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R007.8`.
 - **SC-003**: Each supported webhook maps to exactly one feedback kind. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R007.13`.
+- **SC-004**: The prompt `github-mcp-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R013`.
+- **SC-005**: The prompt `github-mcp-release-manager` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R014`.
+- **SC-006**: The prompt `github-mcp-repository-administrator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R015`.
+- **SC-007**: The prompt `github-mcp-triage-lead` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R016`.
 
 ## Cross-connector use cases
 
@@ -93,3 +101,7 @@ Non-goals: the webhook route and admission (arbora), merge verdicts and delivery
 | Label | Rows | Design section | Test |
 |---|---|---|---|
 | FR-005 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R007` | plan.md "Change-proposal tools" | `tests/test_change_proposal_served.py::test_served_tools_and_normalizer_round_trip` |
+| FR-006 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R013` | [plan.md](plan.md) | T-024 | [test-spec.md](test-spec.md) |
+| FR-007 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R014` | [plan.md](plan.md) | T-025 | [test-spec.md](test-spec.md) |
+| FR-008 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R015` | [plan.md](plan.md) | T-026 | [test-spec.md](test-spec.md) |
+| FR-009 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R016` | [plan.md](plan.md) | T-027 | [test-spec.md](test-spec.md) |

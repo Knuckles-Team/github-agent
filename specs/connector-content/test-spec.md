@@ -27,6 +27,10 @@ Governing spec: [spec.md](spec.md).
 | T-021 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R007.14` | `tests/test_cq_paths.py::test_delivery_records_map_to_shared_classes` | Map delivery records to the shared ontology classes. |
 | T-022 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R007.15` | `tests/test_change_proposal_served.py::test_served_tools_and_normalizer_round_trip` | Hot-path proof: served change-proposal tools. |
 | T-023 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R008` | `tests/test_destructive_declaration.py::test_declared_and_classified_operations_are_destructive_tools_that_ask_first` | Each declared tool has `destructiveHint` true and a `confirm` argument and none has `allow_destructive`; an unconfirmed call sends no request. |
+| T-024 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R013` | `tests/test_agent_rows.py` | The prompt `github-mcp-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-025 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R014` | `tests/test_agent_rows.py` | The prompt `github-mcp-release-manager` has exactly one row and the row names only tools the prompt holds. |
+| T-026 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R015` | `tests/test_agent_rows.py` | The prompt `github-mcp-repository-administrator` has exactly one row and the row names only tools the prompt holds. |
+| T-027 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R016` | `tests/test_agent_rows.py` | The prompt `github-mcp-triage-lead` has exactly one row and the row names only tools the prompt holds. |
 
 ## Row test entries
 

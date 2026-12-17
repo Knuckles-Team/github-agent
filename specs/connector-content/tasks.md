@@ -77,3 +77,7 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T071 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R010.47 Regenerate the client and the served surface from the pinned OpenAPI description so the 2 method-mismatched bindings use the universe's methods; bound test `tests/test_surface_contracts.py::test_method_mismatches_are_reconciled` (planned).
 - [ ] T072 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R011 Name the repository source anchor edge to the repository key node and bind the tests.
 - [ ] T073 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R012 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
+- [ ] T074 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R013 GitHub operator agent.
+- [ ] T075 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R014 GitHub release manager agent.
+- [ ] T076 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R015 GitHub repository administrator agent.
+- [ ] T077 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R016 GitHub triage lead agent.
