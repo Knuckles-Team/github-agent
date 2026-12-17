@@ -110,6 +110,8 @@ the MCP server:
 | `GITHUB_URL` | `https://api.github.com` | GitHub REST API base URL (set for GitHub Enterprise) |
 | `GITHUB_TOKEN` | _unset_ | Personal access token / GitHub App token (Bearer) |
 | `TLS_PROFILE` / `TLS_PROFILE_REF` | _(system trust)_ | AgentConfig private-CA/mTLS profile; verification remains mandatory |
+| `GITHUB_HTTP_CONNECT_TIMEOUT` | `10` | Seconds to wait when connecting to the GitHub API |
+| `GITHUB_HTTP_READ_TIMEOUT` | `30` | Seconds to wait for a reply from the GitHub API |
 | `HOST` | `0.0.0.0` | Bind address for HTTP transports |
 | `PORT` | `8000` | Bind port for HTTP transports |
 | `TRANSPORT` | `stdio` | `stdio`, `streamable-http`, or `sse` |
