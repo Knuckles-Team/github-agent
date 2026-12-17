@@ -1,4 +1,4 @@
-"""Every hand-written tool states its effect (CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R017)."""
+"""Every hand-written tool states its effect (CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R019)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 import pytest
 from scion_sdk.mcp.declared_effects import declared_effects
 
-pytestmark = pytest.mark.spec("CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R017")
+pytestmark = pytest.mark.spec("CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R019")
 
 PACKAGE = "github_agent"
 
