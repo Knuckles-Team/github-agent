@@ -56,7 +56,7 @@ def _signed(name: str) -> dict[str, Any]:
 
 
 @pytest.mark.spec("CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R007.15")
-def test_served_tools_and_normalizer_round_trip(monkeypatch):
+def test_served_tools_and_normalizer_round_trip(monkeypatch, approval_verifier):
     monkeypatch.setenv("GITHUB_URL", "https://api.test")
     monkeypatch.setenv("GITHUB_TOKEN", "served-token")
     monkeypatch.setenv("SCM_WEBHOOK_SECRET_REF", "env://SERVED_SCM_SECRET")
@@ -140,16 +140,15 @@ def test_served_tools_and_normalizer_round_trip(monkeypatch):
                     "github_enable_pull_request_auto_merge",
                     {**base, "number": 7, "expected_head_sha": HEAD},
                 )
+            arm = {**base, "number": 7, "expected_head_sha": "2" * 40}
+            reference = approval_verifier.issue(
+                "github_enable_pull_request_auto_merge", arm
+            )
             moved = await call(
                 client,
                 "github_enable_pull_request_auto_merge",
-                {
-                    **base,
-                    "number": 7,
-                    "expected_head_sha": "2" * 40,
-                    "approval_ref": "approval:1",
-                },
-                {APPROVAL_META_KEY: "approval:1"},
+                {**arm, "approval_ref": reference},
+                {APPROVAL_META_KEY: reference},
             )
             assert moved.is_error and "head_mismatch" in json.dumps(
                 moved.content[0].text

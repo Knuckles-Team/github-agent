@@ -63,7 +63,7 @@ def test_declared_and_classified_operations_are_destructive_tools_that_ask_first
         ),
     ],
 )
-def test_unconfirmed_call_sends_no_request(name, arguments, monkeypatch):
+def test_unconfirmed_call_sends_no_request(name, arguments, monkeypatch, approval_verifier):
     monkeypatch.delenv("SCION_ALLOW_DESTRUCTIVE", raising=False)
     monkeypatch.setenv("GITHUB_TOKEN", "test-token")
     sent: list[str] = []
@@ -73,21 +73,72 @@ def test_unconfirmed_call_sends_no_request(name, arguments, monkeypatch):
         raise AssertionError("no request may be made without confirmation")
 
     monkeypatch.setattr(requests.Session, "request", record)
+    reference = approval_verifier.issue(name, arguments)
 
     async def _run():
         async with Client(_server()) as client:
+            # No approval at all: refused before anything runs.
             with pytest.raises(MCPError, match="approval_required"):
                 await client.call_tool(name, arguments)
+            # An approval for other arguments does not unlock this call.
+            with pytest.raises(MCPError, match="approval_unbound"):
+                await client.call_tool(
+                    name,
+                    {**arguments, "owner": "other"},
+                    meta={APPROVAL_META_KEY: reference},
+                )
+            # A valid approval without the explicit confirmation is still cancelled.
             refused = await client.call_tool(
                 name,
                 arguments,
                 raise_on_error=False,
-                meta={APPROVAL_META_KEY: "approval:1"},
+                meta={APPROVAL_META_KEY: reference},
             )
             assert refused.structured_content["cancelled"] is True
 
     asyncio.run(_run())
     assert sent == []
+
+
+def test_an_approved_and_confirmed_call_deletes_exactly_once(
+    monkeypatch, approval_verifier
+):
+    monkeypatch.delenv("SCION_ALLOW_DESTRUCTIVE", raising=False)
+    monkeypatch.setenv("GITHUB_TOKEN", "test-token")
+    sent: list[str] = []
+    name = "github_delete_branch"
+    arguments = {"owner": "o", "repo": "r", "branch": "b"}
+
+    def record(self, method, url, **kwargs):
+        sent.append(f"{method} {url}")
+        response = requests.Response()
+        response.status_code = 204
+        response._content = b""
+        return response
+
+    monkeypatch.setattr(requests.Session, "request", record)
+    reference = approval_verifier.issue(name, arguments)
+
+    async def _run():
+        async with Client(_server()) as client:
+            done = await client.call_tool(
+                name,
+                {**arguments, "confirm": True},
+                raise_on_error=False,
+                meta={APPROVAL_META_KEY: reference},
+            )
+            assert not done.is_error, done
+            assert not (done.structured_content or {}).get("cancelled")
+            with pytest.raises(MCPError, match="approval_spent"):
+                await client.call_tool(
+                    name,
+                    {**arguments, "confirm": True},
+                    meta={APPROVAL_META_KEY: reference},
+                )
+
+    asyncio.run(_run())
+    deletes = [line for line in sent if line.startswith("DELETE ")]
+    assert len(deletes) == 1
 
 
 def test_no_connector_local_knob_remains():
