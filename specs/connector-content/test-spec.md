@@ -30,7 +30,6 @@ Governing spec: [spec.md](spec.md).
 | T-024 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R013` | `tests/test_agent_rows.py` | The prompt `github-mcp-operator` has exactly one row and the row names only tools the prompt holds. |
 | T-025 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R014` | `tests/test_agent_rows.py` | The prompt `github-mcp-release-manager` has exactly one row and the row names only tools the prompt holds. |
 | T-026 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R015` | `tests/test_agent_rows.py` | The prompt `github-mcp-repository-administrator` has exactly one row and the row names only tools the prompt holds. |
-| T-027 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R016` | `tests/test_agent_rows.py` | The prompt `github-mcp-triage-lead` has exactly one row and the row names only tools the prompt holds. |
 | T-028 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R017` | `tests/test_connector_declaration.py::test_the_declaration_names_only_what_the_connector_serves` | Test: every named tool and parameter is served. |
 
 ## Row test entries

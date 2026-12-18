@@ -44,7 +44,6 @@ The platform delivers a spec row as a pull request on its own. It reads reviews,
 - **FR-006**: GitHub operator agent. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R013`.
 - **FR-007**: GitHub release manager agent. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R014`.
 - **FR-008**: GitHub repository administrator agent. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R015`.
-- **FR-009**: GitHub triage lead agent. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R016`.
 
 ## Success Criteria
 
@@ -54,7 +53,6 @@ The platform delivers a spec row as a pull request on its own. It reads reviews,
 - **SC-004**: The prompt `github-mcp-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R013`.
 - **SC-005**: The prompt `github-mcp-release-manager` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R014`.
 - **SC-006**: The prompt `github-mcp-repository-administrator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R015`.
-- **SC-007**: The prompt `github-mcp-triage-lead` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R016`.
 
 ## Cross-connector use cases
 
@@ -104,4 +102,3 @@ Non-goals: the webhook route and admission (arbora), merge verdicts and delivery
 | FR-006 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R013` | [plan.md](plan.md) | T-024 | [test-spec.md](test-spec.md) |
 | FR-007 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R014` | [plan.md](plan.md) | T-025 | [test-spec.md](test-spec.md) |
 | FR-008 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R015` | [plan.md](plan.md) | T-026 | [test-spec.md](test-spec.md) |
-| FR-009 | `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R016` | [plan.md](plan.md) | T-027 | [test-spec.md](test-spec.md) |

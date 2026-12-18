@@ -80,6 +80,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T074 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R013 GitHub operator agent.
 - [ ] T075 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R014 GitHub release manager agent.
 - [ ] T076 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R015 GitHub repository administrator agent.
-- [ ] T077 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R016 GitHub triage lead agent.
 - [ ] T078 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R017 The connector declares what it provides to the core.
 - [ ] T079 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R019 Every hand-written tool states its effect: read, write or destructive.
