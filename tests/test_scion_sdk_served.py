@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-import tomllib
 from importlib import metadata
 from pathlib import Path
 
 import pytest
+import tomllib
 from packaging.requirements import Requirement
 from scion_sdk.exceptions import RefusalError
 
@@ -32,7 +32,10 @@ def test_the_installed_scion_sdk_satisfies_every_declared_requirement() -> None:
     assert requirements, "the connector declares no scion-sdk requirement"
     installed = metadata.version("scion-sdk")
     for text in requirements:
-        assert Requirement(text).specifier.contains(installed, prereleases=True), (text, installed)
+        assert Requirement(text).specifier.contains(installed, prereleases=True), (
+            text,
+            installed,
+        )
 
     # The typed-refusal exception the served refusals ride on works on the installed SDK.
     assert RefusalError("BASE_STALE", "the served refusal").reason == "BASE_STALE"
