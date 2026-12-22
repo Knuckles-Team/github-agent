@@ -1,8 +1,11 @@
 #!/usr/bin/env python
+from typing import Literal
+
 from pydantic import ValidationError
 from scion_sdk.exceptions import (
     MissingParameterError,
     ParameterError,
+    RefusalError,
     require_auth,
 )
 from scion_sdk.mcp.destructive import destructive_operation
@@ -99,15 +102,21 @@ class Api(BaseApiClient):
         owner: str,
         repo: str,
         number: int,
-        event: str = "APPROVE",
+        event: Literal["APPROVE", "REQUEST_CHANGES", "COMMENT"],
         body: str | None = None,
         **kwargs,
     ) -> Response:
         """Create a review on a pull request.
 
-        ``event`` is one of APPROVE, REQUEST_CHANGES, or COMMENT (GitHub requires
-        a ``body`` for REQUEST_CHANGES/COMMENT).
+        ``event`` is one of APPROVE, REQUEST_CHANGES, or COMMENT and has no
+        default, because an approval can satisfy a merge rule. GitHub requires a
+        ``body`` for REQUEST_CHANGES and COMMENT.
         """
+        if event not in ("APPROVE", "REQUEST_CHANGES", "COMMENT"):
+            raise RefusalError(
+                "REVIEW_EVENT_REQUIRED",
+                "state the event: APPROVE, REQUEST_CHANGES or COMMENT",
+            )
         payload = {"event": event, **kwargs}
         if body is not None:
             payload["body"] = body

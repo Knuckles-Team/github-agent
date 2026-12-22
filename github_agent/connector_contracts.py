@@ -376,9 +376,13 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
             ),
             ToolStep(
                 "github_create_content",
-                params=("owner", "repo", "path", "message", "content"),
+                params=("owner", "repo", "path", "message", "content", "branch"),
                 result=("result",),
                 refusals=(
+                    Refusal(
+                        "BRANCH_REQUIRED",
+                        "the call names no branch",
+                    ),
                     Refusal(
                         "confirmation_required",
                         "the destructive call omits confirm=true",
@@ -427,9 +431,13 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
             ),
             ToolStep(
                 "github_update_content",
-                params=("owner", "repo", "path", "message", "content", "sha"),
+                params=("owner", "repo", "path", "message", "content", "sha", "branch"),
                 result=("result",),
                 refusals=(
+                    Refusal(
+                        "BRANCH_REQUIRED",
+                        "the call names no branch",
+                    ),
                     Refusal(
                         "confirmation_required",
                         "the destructive call omits confirm=true",
@@ -459,9 +467,13 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
             ),
             ToolStep(
                 "github_create_pull_request_review",
-                params=("owner", "repo", "number"),
+                params=("owner", "repo", "number", "event"),
                 result=("result",),
                 refusals=(
+                    Refusal(
+                        "REVIEW_EVENT_REQUIRED",
+                        "the call states no review event",
+                    ),
                     Refusal(
                         "confirmation_required",
                         "the destructive call omits confirm=true",
@@ -1069,9 +1081,13 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
         steps=(
             ToolStep(
                 "github_delete_content",
-                params=("owner", "repo", "path", "message", "sha"),
+                params=("owner", "repo", "path", "message", "sha", "branch"),
                 result=("result",),
                 refusals=(
+                    Refusal(
+                        "BRANCH_REQUIRED",
+                        "the call names no branch",
+                    ),
                     Refusal(
                         "access_denied", "the credential lacks access to the system"
                     ),

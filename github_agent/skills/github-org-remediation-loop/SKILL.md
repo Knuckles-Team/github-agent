@@ -26,7 +26,7 @@ Typed github_* tools take owner and repo explicitly; resolve both before acting.
 1. Sweep read-only: issues with `github_search_issues`(q), failing CI with `github_get_workflow_runs`(owner, repo, status="failure"), and incoming pull requests with `github_get_pull_requests`(owner, repo). Verify each item is recorded with its owner, repo and number.
 2. Validate each item against the code with `github_get_contents`(owner, repo, path). Verify the item is still real before any spec is written.
 3. Create the SDD spec for each valid item and classify its risk with `python scripts/classify_fix_risk.py item.json`. Verify the output labels the item low or elevated risk.
-4. For low-risk items, implement on a branch with `github_create_branch`(owner, repo, branch, ref), `github_update_content` and `github_create_pull_request`(owner, repo, title, head, base). Verify the PR exists with `github_get_pull_request`(owner, repo, number).
+4. For low-risk items, implement on a branch with `github_create_branch`(owner, repo, branch, ref), `github_update_content`(owner, repo, path, message, content, sha, branch) and `github_create_pull_request`(owner, repo, title, head, base). Verify the PR exists with `github_get_pull_request`(owner, repo, number).
 5. Merge low-risk PRs only after CI is green and the autonomy gate allows it, using `github_merge_pull_request`(owner, repo, number). Verify the PR state is merged, and leave elevated-risk PRs open for review.
 
 ## Failure recovery
@@ -66,13 +66,13 @@ Read and dismiss Dependabot alerts of a repository or organization. Contract ste
 Branch, commit content and open a pull request. Contract steps, in order:
 
 1. `github_create_branch`(owner, repo, branch, ref)
-2. `github_create_content`(owner, repo, path, message, content; optional params_json)
+2. `github_create_content`(owner, repo, path, message, content, branch; optional params_json)
 3. `github_create_pull_request`(owner, repo, title, head, base; optional params_json)
 4. `github_get_branch`(owner, repo, branch)
 5. `github_get_branches`(owner, repo; optional max_pages, page, per_page, api_parameters, branch)
 6. `github_get_contents`(owner, repo, path; optional max_pages, page, per_page, api_parameters, ref)
 7. `github_request_reviewers`(owner, repo, number; optional reviewers, team_reviewers)
-8. `github_update_content`(owner, repo, path, message, content, sha; optional params_json)
+8. `github_update_content`(owner, repo, path, message, content, sha, branch; optional params_json)
 
 ### land-a-pull-request
 

@@ -60,10 +60,10 @@ Read, open, change and comment on issues. Contract steps, in order:
 Branch, commit content and open a pull request. Contract steps, in order:
 
 1. `github_create_branch`(owner, repo, branch, ref)
-2. `github_create_content`(owner, repo, path, message, content; optional params_json)
+2. `github_create_content`(owner, repo, path, message, content, branch; optional params_json)
 3. `github_create_pull_request`(owner, repo, title, head, base; optional params_json)
 4. `github_get_branch`(owner, repo, branch)
 5. `github_get_branches`(owner, repo; optional max_pages, page, per_page, api_parameters, branch)
 6. `github_get_contents`(owner, repo, path; optional max_pages, page, per_page, api_parameters, ref)
 7. `github_request_reviewers`(owner, repo, number; optional reviewers, team_reviewers)
-8. `github_update_content`(owner, repo, path, message, content, sha; optional params_json)
+8. `github_update_content`(owner, repo, path, message, content, sha, branch; optional params_json)

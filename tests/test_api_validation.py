@@ -53,6 +53,7 @@ def test_all_api_validation_errors():
                     "path": "p",
                     "message": "m",
                     "content": "c",
+                    "branch": "b",
                 },
             ),
             (
@@ -63,6 +64,7 @@ def test_all_api_validation_errors():
                     "path": "p",
                     "message": "m",
                     "content": "c",
+                    "branch": "b",
                     "sha": "s",
                 },
             ),

@@ -2,6 +2,7 @@
 from pydantic import ValidationError
 from scion_sdk.exceptions import (
     ParameterError,
+    RefusalError,
     require_auth,
 )
 from scion_sdk.mcp.destructive import destructive_operation
@@ -14,6 +15,12 @@ from github_agent.github_response_models import (
     Content,
     Response,
 )
+
+
+def _require_branch(branch: str) -> None:
+    """GitHub commits to the default branch when a request names none."""
+    if not isinstance(branch, str) or not branch.strip():
+        raise RefusalError("BRANCH_REQUIRED", "name the branch that gets the commit")
 
 
 class Api(BaseApiClient):
@@ -41,11 +48,24 @@ class Api(BaseApiClient):
     @destructive_operation
     @require_auth
     def create_content(
-        self, owner: str, repo: str, path: str, message: str, content: str, **kwargs
+        self,
+        owner: str,
+        repo: str,
+        path: str,
+        message: str,
+        content: str,
+        branch: str,
+        **kwargs,
     ) -> Response:
-        """Create a file in a repository."""
+        """Create a file on the named branch of a repository."""
+        _require_branch(branch)
         try:
-            payload = {"message": message, "content": content, **kwargs}
+            payload = {
+                "message": message,
+                "content": content,
+                "branch": branch,
+                **kwargs,
+            }
             response = self._session.put(
                 url=f"{self.url}/repos/{owner}/{repo}/contents/{path}",
                 json=payload,
@@ -70,11 +90,19 @@ class Api(BaseApiClient):
         message: str,
         content: str,
         sha: str,
+        branch: str,
         **kwargs,
     ) -> Response:
-        """Update a file in a repository."""
+        """Update a file on the named branch of a repository."""
+        _require_branch(branch)
         try:
-            payload = {"message": message, "content": content, "sha": sha, **kwargs}
+            payload = {
+                "message": message,
+                "content": content,
+                "sha": sha,
+                "branch": branch,
+                **kwargs,
+            }
             response = self._session.put(
                 url=f"{self.url}/repos/{owner}/{repo}/contents/{path}",
                 json=payload,
@@ -92,11 +120,19 @@ class Api(BaseApiClient):
     @destructive_operation
     @require_auth
     def delete_content(
-        self, owner: str, repo: str, path: str, message: str, sha: str, **kwargs
+        self,
+        owner: str,
+        repo: str,
+        path: str,
+        message: str,
+        sha: str,
+        branch: str,
+        **kwargs,
     ) -> Response:
-        """Delete a file in a repository."""
+        """Delete a file on the named branch of a repository."""
+        _require_branch(branch)
         try:
-            payload = {"message": message, "sha": sha, **kwargs}
+            payload = {"message": message, "sha": sha, "branch": branch, **kwargs}
             response = self._session.delete(
                 url=f"{self.url}/repos/{owner}/{repo}/contents/{path}",
                 json=payload,

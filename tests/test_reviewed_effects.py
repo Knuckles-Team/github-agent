@@ -244,3 +244,73 @@ def test_a_query_runs_without_a_confirmation(sent) -> None:
     document = "query { viewer { login } }"
     call("github_graphql", {"query": document})
     assert sent == [document]
+
+
+FILE = {"owner": "o", "repo": "r", "path": "f", "message": "m"}
+REVIEW = {"owner": "o", "repo": "r", "number": 1}
+CHOICES = [
+    ("github_create_content", {**FILE, "content": "Yw=="}, "branch", "topic"),
+    (
+        "github_update_content",
+        {**FILE, "content": "Yw==", "sha": "s"},
+        "branch",
+        "topic",
+    ),
+    ("github_delete_content", {**FILE, "sha": "s"}, "branch", "topic"),
+    ("github_create_pull_request_review", REVIEW, "event", "COMMENT"),
+]
+
+
+def answer(name: str, arguments: dict[str, Any]):
+    """The whole reply to a confirmed and approved call."""
+
+    async def run():
+        async with Client(build_server("github_agent", command_args=[])[1]) as client:
+            return await client.call_tool(
+                name,
+                {**arguments, "confirm": True},
+                raise_on_error=False,
+                meta=APPROVED,
+            )
+
+    return asyncio.run(run())
+
+
+@pytest.fixture
+def bodies(monkeypatch) -> list[dict[str, Any]]:
+    """The body of every request that changes something; GitHub is not called."""
+    monkeypatch.setenv("GITHUB_TOKEN", "test-token")
+    seen: list[dict[str, Any]] = []
+
+    def rest(self, method, url, **kwargs):
+        if method != "GET":
+            seen.append(kwargs["json"])
+        response = requests.Response()
+        response.status_code = 200
+        response._content = b"{}"
+        return response
+
+    monkeypatch.setattr(requests.Session, "request", rest)
+    return seen
+
+
+@pytest.mark.spec("CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R022")
+@pytest.mark.parametrize("name,arguments,choice,value", CHOICES)
+def test_a_commit_or_review_that_leaves_the_choice_open_is_refused(
+    name, arguments, choice, value, bodies
+) -> None:
+    empty = {**arguments, choice: value, "params_json": f'{{"{choice}": ""}}'}
+    for left_open in (arguments, empty):
+        reply = answer(name, left_open)
+        assert reply.is_error
+        assert choice in reply.content[0].text.lower()
+    assert bodies == []
+
+
+@pytest.mark.spec("CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R022")
+@pytest.mark.parametrize("name,arguments,choice,value", CHOICES)
+def test_a_stated_branch_and_event_reach_github(
+    name, arguments, choice, value, bodies
+) -> None:
+    answer(name, {**arguments, choice: value})
+    assert [body[choice] for body in bodies] == [value]
