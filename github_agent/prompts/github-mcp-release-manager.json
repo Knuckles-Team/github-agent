@@ -1,6 +1,6 @@
 {
   "title": "GitHub release manager",
-  "task": "github_mcp_release_manager",
+  "task": "github-mcp-release-manager",
   "type": "prompt",
   "schema_version": "1.0",
   "prompt_version": "1.0.0",

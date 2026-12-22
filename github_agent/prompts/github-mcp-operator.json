@@ -1,6 +1,6 @@
 {
   "title": "GitHub operator",
-  "task": "github_mcp_operator",
+  "task": "github-mcp-operator",
   "type": "prompt",
   "schema_version": "1.0",
   "prompt_version": "1.0.0",

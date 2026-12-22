@@ -1,6 +1,6 @@
 {
   "title": "GitHub repository administrator",
-  "task": "github_mcp_repository_administrator",
+  "task": "github-mcp-repository-administrator",
   "type": "prompt",
   "schema_version": "1.0",
   "prompt_version": "1.0.0",

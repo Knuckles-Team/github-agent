@@ -1,6 +1,6 @@
 {
   "title": "GitHub triage lead",
-  "task": "github_mcp_triage_lead",
+  "task": "github-mcp-triage-lead",
   "type": "prompt",
   "schema_version": "1.0",
   "prompt_version": "1.0.0",
