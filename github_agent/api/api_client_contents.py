@@ -15,6 +15,7 @@ from github_agent.github_response_models import (
     Content,
     Response,
 )
+from github_agent.request_paths import segment, segments
 
 
 def _require_branch(branch: str) -> None:
@@ -28,9 +29,12 @@ class Api(BaseApiClient):
     def get_contents(self, **kwargs) -> Response:
         """Get contents of a file or directory in a repository."""
         model = ContentModel(**kwargs)
+        # An empty path, or a single slash, is the root folder of the repository.
+        path = (model.path or "").strip("/")
+        folder = segments(path) if path else ""
         try:
             response = self._session.get(
-                url=f"{self.url}/repos/{model.owner}/{model.repo}/contents/{model.path}",
+                url=f"{self.url}/repos/{segment(model.owner)}/{segment(model.repo)}/contents/{folder}",
                 params=model.api_parameters,
                 headers=self.headers,
             )
@@ -67,7 +71,7 @@ class Api(BaseApiClient):
                 **kwargs,
             }
             response = self._session.put(
-                url=f"{self.url}/repos/{owner}/{repo}/contents/{path}",
+                url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/contents/{segments(path)}",
                 json=payload,
                 headers=self.headers,
             )
@@ -104,7 +108,7 @@ class Api(BaseApiClient):
                 **kwargs,
             }
             response = self._session.put(
-                url=f"{self.url}/repos/{owner}/{repo}/contents/{path}",
+                url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/contents/{segments(path)}",
                 json=payload,
                 headers=self.headers,
             )
@@ -134,7 +138,7 @@ class Api(BaseApiClient):
         try:
             payload = {"message": message, "sha": sha, "branch": branch, **kwargs}
             response = self._session.delete(
-                url=f"{self.url}/repos/{owner}/{repo}/contents/{path}",
+                url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/contents/{segments(path)}",
                 json=payload,
                 headers=self.headers,
             )

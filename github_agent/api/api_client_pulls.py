@@ -18,6 +18,7 @@ from github_agent.github_response_models import (
     PullRequest,
     Response,
 )
+from github_agent.request_paths import segment
 from github_agent.scm_records import (
     ScmRefusal,
     checked,
@@ -37,7 +38,7 @@ class Api(BaseApiClient):
         model = PullRequestModel(**kwargs)
         try:
             response, data = self._fetch_all_pages(
-                f"/repos/{model.owner}/{model.repo}/pulls", model
+                f"/repos/{segment(model.owner)}/{segment(model.repo)}/pulls", model
             )
             parsed_data = [PullRequest(**item) for item in data]
             return Response(response=response, data=parsed_data)
@@ -53,7 +54,7 @@ class Api(BaseApiClient):
         try:
             payload = {"title": title, "head": head, "base": base, **kwargs}
             response = self._session.post(
-                url=f"{self.url}/repos/{owner}/{repo}/pulls",
+                url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pulls",
                 json=payload,
                 headers=self.headers,
             )
@@ -71,7 +72,7 @@ class Api(BaseApiClient):
         """Update a pull request."""
         try:
             response = self._session.patch(
-                url=f"{self.url}/repos/{owner}/{repo}/pulls/{number}",
+                url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pulls/{segment(number)}",
                 json=kwargs,
                 headers=self.headers,
             )
@@ -86,7 +87,7 @@ class Api(BaseApiClient):
         """Get a single pull request."""
         try:
             response = self._session.get(
-                url=f"{self.url}/repos/{owner}/{repo}/pulls/{number}",
+                url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pulls/{segment(number)}",
                 headers=self.headers,
             )
             checked(response)
@@ -121,7 +122,7 @@ class Api(BaseApiClient):
         if body is not None:
             payload["body"] = body
         response = self._session.post(
-            url=f"{self.url}/repos/{owner}/{repo}/pulls/{number}/reviews",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pulls/{segment(number)}/reviews",
             json=payload,
             headers=self.headers,
         )
@@ -149,7 +150,7 @@ class Api(BaseApiClient):
         if sha is not None:
             payload["sha"] = sha
         response = self._session.put(
-            url=f"{self.url}/repos/{owner}/{repo}/pulls/{number}/merge",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pulls/{segment(number)}/merge",
             json=payload,
             headers=self.headers,
         )
@@ -173,7 +174,7 @@ class Api(BaseApiClient):
         if team_reviewers is not None:
             payload["team_reviewers"] = team_reviewers
         response = self._session.post(
-            url=f"{self.url}/repos/{owner}/{repo}/pulls/{number}/requested_reviewers",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pulls/{segment(number)}/requested_reviewers",
             json=payload,
             headers=self.headers,
         )
@@ -196,7 +197,7 @@ class Api(BaseApiClient):
     def _pull_json(self, owner: str, repo: str, number: int) -> dict:
         response = checked(
             self._session.get(
-                url=f"{self.url}/repos/{owner}/{repo}/pulls/{number}",
+                url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pulls/{segment(number)}",
                 headers=self.headers,
             )
         )
@@ -219,7 +220,7 @@ class Api(BaseApiClient):
         proposal = to_change_proposal_ref(self._pull_json(owner, repo, number))
         response = checked(
             self._session.get(
-                url=f"{self.url}/repos/{owner}/{repo}/pulls/{number}/reviews",
+                url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pulls/{segment(number)}/reviews",
                 params={"page": page, "per_page": min(int(per_page), 100)},
                 headers=self.headers,
             )
@@ -314,7 +315,7 @@ class Api(BaseApiClient):
             return {"number": number, "state": "closed"}
         response = checked(
             self._session.patch(
-                url=f"{self.url}/repos/{owner}/{repo}/pulls/{number}",
+                url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pulls/{segment(number)}",
                 json={"state": "closed"},
                 headers=self.headers,
             )

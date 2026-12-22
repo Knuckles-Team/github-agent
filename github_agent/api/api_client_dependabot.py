@@ -6,6 +6,7 @@ from scion_sdk.mcp.destructive import destructive_operation
 
 from github_agent.api.api_client_base import BaseApiClient
 from github_agent.github_response_models import Response
+from github_agent.request_paths import segment
 
 
 class Api(BaseApiClient):
@@ -20,7 +21,7 @@ class Api(BaseApiClient):
         """
         params = {k: v for k, v in filters.items() if v is not None}
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/dependabot/alerts",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/dependabot/alerts",
             params=params or None,
             headers=self.headers,
         )
@@ -36,7 +37,9 @@ class Api(BaseApiClient):
         GET /repos/{owner}/{repo}/dependabot/alerts/{alert_number}.
         """
         response = self._session.get(
-            url=(f"{self.url}/repos/{owner}/{repo}/dependabot/alerts/{alert_number}"),
+            url=(
+                f"{self.url}/repos/{segment(owner)}/{segment(repo)}/dependabot/alerts/{segment(alert_number)}"
+            ),
             headers=self.headers,
         )
         response.raise_for_status()
@@ -53,7 +56,7 @@ class Api(BaseApiClient):
         """
         params = {k: v for k, v in filters.items() if v is not None}
         response = self._session.get(
-            url=f"{self.url}/orgs/{org}/dependabot/alerts",
+            url=f"{self.url}/orgs/{segment(org)}/dependabot/alerts",
             params=params or None,
             headers=self.headers,
         )
@@ -84,7 +87,9 @@ class Api(BaseApiClient):
         if dismissed_comment is not None:
             payload["dismissed_comment"] = dismissed_comment
         response = self._session.patch(
-            url=(f"{self.url}/repos/{owner}/{repo}/dependabot/alerts/{alert_number}"),
+            url=(
+                f"{self.url}/repos/{segment(owner)}/{segment(repo)}/dependabot/alerts/{segment(alert_number)}"
+            ),
             json=payload,
             headers=self.headers,
         )

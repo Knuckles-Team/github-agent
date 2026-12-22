@@ -15,6 +15,7 @@ from github_agent.github_response_models import (
     Issue,
     Response,
 )
+from github_agent.request_paths import segment
 
 
 class Api(BaseApiClient):
@@ -26,7 +27,7 @@ class Api(BaseApiClient):
         model = IssueModel(**kwargs)
         try:
             response, data = self._fetch_all_pages(
-                f"/repos/{model.owner}/{model.repo}/issues", model
+                f"/repos/{segment(model.owner)}/{segment(model.repo)}/issues", model
             )
             parsed_data = [Issue(**item) for item in data]
             return Response(response=response, data=parsed_data)
@@ -40,7 +41,7 @@ class Api(BaseApiClient):
         try:
             payload = {"title": title, **kwargs}
             response = self._session.post(
-                url=f"{self.url}/repos/{owner}/{repo}/issues",
+                url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/issues",
                 json=payload,
                 headers=self.headers,
             )
@@ -56,7 +57,7 @@ class Api(BaseApiClient):
         """Update an issue in a repository."""
         try:
             response = self._session.patch(
-                url=f"{self.url}/repos/{owner}/{repo}/issues/{number}",
+                url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/issues/{segment(number)}",
                 json=kwargs,
                 headers=self.headers,
             )
@@ -71,7 +72,7 @@ class Api(BaseApiClient):
         """Get a single issue in a repository."""
         try:
             response = self._session.get(
-                url=f"{self.url}/repos/{owner}/{repo}/issues/{number}",
+                url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/issues/{segment(number)}",
                 headers=self.headers,
             )
             response.raise_for_status()

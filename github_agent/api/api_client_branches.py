@@ -14,6 +14,7 @@ from github_agent.github_response_models import (
     Branch,
     Response,
 )
+from github_agent.request_paths import segment, segments
 
 
 class Api(BaseApiClient):
@@ -23,7 +24,7 @@ class Api(BaseApiClient):
         model = BranchModel(**kwargs)
         try:
             response, data = self._fetch_all_pages(
-                f"/repos/{model.owner}/{model.repo}/branches", model
+                f"/repos/{segment(model.owner)}/{segment(model.repo)}/branches", model
             )
             parsed_data = [Branch(**item) for item in data]
             return Response(response=response, data=parsed_data)
@@ -37,7 +38,7 @@ class Api(BaseApiClient):
         try:
             payload = {"ref": f"refs/heads/{branch}", "sha": ref}
             response = self._session.post(
-                url=f"{self.url}/repos/{owner}/{repo}/git/refs",
+                url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/git/refs",
                 json=payload,
                 headers=self.headers,
             )
@@ -51,7 +52,7 @@ class Api(BaseApiClient):
     def delete_branch(self, owner: str, repo: str, branch: str) -> Response:
         """Delete a branch in a repository."""
         response = self._session.delete(
-            url=f"{self.url}/repos/{owner}/{repo}/git/refs/heads/{branch}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/git/refs/heads/{segments(branch)}",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -61,7 +62,7 @@ class Api(BaseApiClient):
     def get_branch(self, owner: str, repo: str, branch: str) -> Response:
         """Get a single branch in a repository."""
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/branches/{branch}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/branches/{segments(branch)}",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -75,7 +76,7 @@ class Api(BaseApiClient):
     def get_branch_protection(self, owner: str, repo: str, branch: str) -> Response:
         """Get branch protection configuration."""
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/branches/{branch}/protection",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/branches/{segments(branch)}/protection",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -88,7 +89,7 @@ class Api(BaseApiClient):
     ) -> Response:
         """Update branch protection configuration."""
         response = self._session.put(
-            url=f"{self.url}/repos/{owner}/{repo}/branches/{branch}/protection",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/branches/{segments(branch)}/protection",
             json=protection_config,
             headers=self.headers,
         )
@@ -100,7 +101,7 @@ class Api(BaseApiClient):
     def delete_branch_protection(self, owner: str, repo: str, branch: str) -> Response:
         """Delete branch protection configuration."""
         response = self._session.delete(
-            url=f"{self.url}/repos/{owner}/{repo}/branches/{branch}/protection",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/branches/{segments(branch)}/protection",
             headers=self.headers,
         )
         response.raise_for_status()

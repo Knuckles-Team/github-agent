@@ -22,6 +22,7 @@ from github_agent.github_response_models import (
     Response,
     User,
 )
+from github_agent.request_paths import segment
 
 
 class OrganizationCreationNotSupportedError(Exception):
@@ -42,7 +43,7 @@ class Api(BaseApiClient):
         https://docs.github.com/en/rest/orgs/orgs#get-an-organization
         """
         response = self._session.get(
-            url=f"{self.url}/orgs/{org}",
+            url=f"{self.url}/orgs/{segment(org)}",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -97,7 +98,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
         response = self._session.patch(
-            url=f"{self.url}/orgs/{org}",
+            url=f"{self.url}/orgs/{segment(org)}",
             json=model.model_dump(exclude_none=True),
             headers=self.headers,
         )
@@ -121,7 +122,7 @@ class Api(BaseApiClient):
         https://docs.github.com/en/rest/orgs/orgs#delete-an-organization
         """
         response = self._session.delete(
-            url=f"{self.url}/orgs/{org}",
+            url=f"{self.url}/orgs/{segment(org)}",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -189,7 +190,7 @@ class Api(BaseApiClient):
         try:
             payload = {"name": name, **kwargs}
             response = self._session.post(
-                url=f"{self.url}/orgs/{org}/repos",
+                url=f"{self.url}/orgs/{segment(org)}/repos",
                 json=payload,
                 headers=self.headers,
             )
@@ -207,7 +208,7 @@ class Api(BaseApiClient):
         https://docs.github.com/en/rest/orgs/members#get-organization-membership-for-a-user
         """
         response = self._session.get(
-            url=f"{self.url}/orgs/{org}/memberships/{username}",
+            url=f"{self.url}/orgs/{segment(org)}/memberships/{segment(username)}",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -231,7 +232,7 @@ class Api(BaseApiClient):
         https://docs.github.com/en/rest/orgs/members#set-organization-membership-for-a-user
         """
         response = self._session.put(
-            url=f"{self.url}/orgs/{org}/memberships/{username}",
+            url=f"{self.url}/orgs/{segment(org)}/memberships/{segment(username)}",
             json={"role": role},
             headers=self.headers,
         )
@@ -254,7 +255,7 @@ class Api(BaseApiClient):
         https://docs.github.com/en/rest/orgs/members#remove-an-organization-member
         """
         response = self._session.delete(
-            url=f"{self.url}/orgs/{org}/members/{username}",
+            url=f"{self.url}/orgs/{segment(org)}/members/{segment(username)}",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -264,7 +265,9 @@ class Api(BaseApiClient):
     def get_org_members(self, **kwargs) -> Response:
         """List members for an organization."""
         model = OrgMemberModel(**kwargs)
-        response, data = self._fetch_all_pages(f"/orgs/{model.org}/members", model)
+        response, data = self._fetch_all_pages(
+            f"/orgs/{segment(model.org)}/members", model
+        )
         try:
             parsed_data = [User(**item) for item in data]
             return Response(response=response, data=parsed_data)
@@ -275,7 +278,7 @@ class Api(BaseApiClient):
     def get_org_teams(self, org: str) -> Response:
         """List teams for an organization."""
         response = self._session.get(
-            url=f"{self.url}/orgs/{org}/teams",
+            url=f"{self.url}/orgs/{segment(org)}/teams",
             headers=self.headers,
         )
         response.raise_for_status()

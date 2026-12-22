@@ -29,6 +29,7 @@ from scion_sdk.writeback.repository_transport import (
 from scion_sdk.writeback_sinks.governed import ledger_root
 from scion_sdk.writeback_sinks.governed_audit import FileAuditReservation
 
+from github_agent.request_paths import segment, segments
 from github_agent.writeback.provider import (
     BUSINESS_API_OPERATION,
     GithubRepositoryProvider,
@@ -58,7 +59,7 @@ class Environment:
 def _base_tree(client: Any, repository_id: str, revision: str):
     owner, _, repo = repository_id.partition("/")
     response = client._session.get(
-        url=f"{client.url}/repos/{owner}/{repo}/git/trees/{revision}",
+        url=f"{client.url}/repos/{segment(owner)}/{segment(repo)}/git/trees/{segments(revision)}",
         params={"recursive": "1"},
         headers=client.headers,
     )

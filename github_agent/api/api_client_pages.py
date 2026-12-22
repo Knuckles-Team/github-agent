@@ -20,6 +20,7 @@ from github_agent.github_response_models import (
     PagesSite,
     Response,
 )
+from github_agent.request_paths import segment
 
 
 def _normalize_pages_source(source: str | dict) -> dict:
@@ -51,7 +52,7 @@ class Api(BaseApiClient):
         https://docs.github.com/en/rest/pages/pages#get-a-apiname-pages-site
         """
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/pages",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pages",
             headers=self.headers,
         )
         try:
@@ -100,7 +101,7 @@ class Api(BaseApiClient):
                 "or a {'branch', 'path'} mapping)."
             )
         response = self._session.post(
-            url=f"{self.url}/repos/{owner}/{repo}/pages",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pages",
             json=payload,
             headers=self.headers,
         )
@@ -142,7 +143,7 @@ class Api(BaseApiClient):
         if "source" in payload:
             payload["source"] = _normalize_pages_source(payload["source"])
         response = self._session.put(
-            url=f"{self.url}/repos/{owner}/{repo}/pages",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pages",
             json=payload,
             headers=self.headers,
         )
@@ -161,7 +162,7 @@ class Api(BaseApiClient):
         https://docs.github.com/en/rest/pages/pages#delete-a-apiname-pages-site
         """
         response = self._session.delete(
-            url=f"{self.url}/repos/{owner}/{repo}/pages",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pages",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -175,7 +176,7 @@ class Api(BaseApiClient):
         https://docs.github.com/en/rest/pages/pages#get-latest-pages-build
         """
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/pages/builds/latest",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pages/builds/latest",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -194,7 +195,7 @@ class Api(BaseApiClient):
         """
         model = PagesBuildsModel(**kwargs)
         response, data = self._fetch_all_pages(
-            f"/repos/{model.owner}/{model.repo}/pages/builds", model
+            f"/repos/{segment(model.owner)}/{segment(model.repo)}/pages/builds", model
         )
         try:
             parsed_data = [PagesBuild(**item) for item in data]
@@ -216,7 +217,7 @@ class Api(BaseApiClient):
         https://docs.github.com/en/rest/pages/pages#request-a-apiname-pages-build
         """
         response = self._session.post(
-            url=f"{self.url}/repos/{owner}/{repo}/pages/builds",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pages/builds",
             headers=self.headers,
         )
         response.raise_for_status()

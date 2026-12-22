@@ -30,6 +30,7 @@ import re
 import sys
 
 from github_agent.github_http import github_json_request
+from github_agent.request_paths import segment, segments
 
 REPOSITORY_RE = re.compile(r"^[A-Za-z0-9_.-]{1,100}/[A-Za-z0-9_.-]{1,100}$")
 
@@ -57,7 +58,11 @@ def cmd_comment(repo: str, number: int, body: str, confirm: bool) -> None:
         print(f"[dry-run] would post a comment ({len(body)} characters)")
         print("(re-run with --confirm to post)")
         return
-    st, resp = _api("POST", f"/repos/{repo}/issues/{number}/comments", {"body": body})
+    st, resp = _api(
+        "POST",
+        f"/repos/{segments(repo)}/issues/{segment(number)}/comments",
+        {"body": body},
+    )
     print(f"comment -> HTTP {st}")
 
 
@@ -65,7 +70,7 @@ def cmd_merge(repo: str, number: int, method: str, confirm: bool) -> None:
     if REPOSITORY_RE.fullmatch(repo) is None:
         sys.exit("invalid repository identifier")
     # re-check mergeability at the moment of merge (state can drift since triage)
-    st, pr = _api("GET", f"/repos/{repo}/pulls/{number}", None)
+    st, pr = _api("GET", f"/repos/{segments(repo)}/pulls/{segment(number)}", None)
     if st >= 300:
         sys.exit(f"could not load pull request: HTTP {st}")
     ms = pr.get("mergeable_state")
@@ -78,7 +83,9 @@ def cmd_merge(repo: str, number: int, method: str, confirm: bool) -> None:
         print("(re-run with --confirm to merge)")
         return
     st, resp = _api(
-        "PUT", f"/repos/{repo}/pulls/{number}/merge", {"merge_method": method}
+        "PUT",
+        f"/repos/{segments(repo)}/pulls/{segment(number)}/merge",
+        {"merge_method": method},
     )
     print(f"merge -> HTTP {st}")
 

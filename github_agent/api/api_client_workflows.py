@@ -17,6 +17,7 @@ from github_agent.github_response_models import (
     Workflow,
     WorkflowRun,
 )
+from github_agent.request_paths import segment
 
 
 class Api(BaseApiClient):
@@ -24,7 +25,7 @@ class Api(BaseApiClient):
     def get_workflows(self, owner: str, repo: str) -> Response:
         """List workflows for a repository."""
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/actions/workflows",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/actions/workflows",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -43,7 +44,7 @@ class Api(BaseApiClient):
         """List workflow runs for a repository."""
         model = WorkflowRunModel(**kwargs)
         response, data = self._fetch_all_pages(
-            f"/repos/{model.owner}/{model.repo}/actions/runs", model
+            f"/repos/{segment(model.owner)}/{segment(model.repo)}/actions/runs", model
         )
         try:
             runs = []
@@ -61,7 +62,7 @@ class Api(BaseApiClient):
     def get_workflow_run(self, owner: str, repo: str, run_id: int) -> Response:
         """Get a single workflow run."""
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/actions/runs/{run_id}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/actions/runs/{segment(run_id)}",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -86,7 +87,7 @@ class Api(BaseApiClient):
         if inputs:
             payload["inputs"] = inputs
         response = self._session.post(
-            url=f"{self.url}/repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/actions/workflows/{segment(workflow_id)}/dispatches",
             json=payload,
             headers=self.headers,
         )
@@ -98,7 +99,7 @@ class Api(BaseApiClient):
     def rerun_workflow_run(self, owner: str, repo: str, run_id: int) -> Response:
         """Re-run a workflow run."""
         response = self._session.post(
-            url=f"{self.url}/repos/{owner}/{repo}/actions/runs/{run_id}/rerun",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/actions/runs/{segment(run_id)}/rerun",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -109,7 +110,7 @@ class Api(BaseApiClient):
     def cancel_workflow_run(self, owner: str, repo: str, run_id: int) -> Response:
         """Cancel a workflow run."""
         response = self._session.post(
-            url=f"{self.url}/repos/{owner}/{repo}/actions/runs/{run_id}/cancel",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/actions/runs/{segment(run_id)}/cancel",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -120,7 +121,7 @@ class Api(BaseApiClient):
     def delete_workflow_run(self, owner: str, repo: str, run_id: int) -> Response:
         """Delete a workflow run."""
         response = self._session.delete(
-            url=f"{self.url}/repos/{owner}/{repo}/actions/runs/{run_id}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/actions/runs/{segment(run_id)}",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -132,7 +133,7 @@ class Api(BaseApiClient):
     ) -> Response:
         """List the jobs for a workflow run (optional ``filter``: latest/all)."""
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/actions/runs/{run_id}/jobs",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/actions/runs/{segment(run_id)}/jobs",
             params=kwargs or None,
             headers=self.headers,
         )
@@ -149,7 +150,7 @@ class Api(BaseApiClient):
         follows it and returns the decoded text.
         """
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/actions/jobs/{job_id}/logs",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/actions/jobs/{segment(job_id)}/logs",
             headers=self.headers,
             allow_redirects=True,
         )

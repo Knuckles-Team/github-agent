@@ -27,6 +27,8 @@ from scion_sdk.ports.repository_provider import (
     RepositoryFileRead,
 )
 
+from github_agent.request_paths import segment, segments
+
 BUSINESS_API_OPERATION = "github.repository_contents.put"
 _BRANCH_PREFIX = "refs/heads/"
 _EXECUTABLE_MODE = "100755"
@@ -70,7 +72,9 @@ class GithubRepositoryProvider:
         Only after it passes does :attr:`supports_conditional_update` turn true.
         """
         owner, repo = _split(repository_id)
-        response = await self._call(self._get, f"/repos/{owner}/{repo}")
+        response = await self._call(
+            self._get, f"/repos/{segment(owner)}/{segment(repo)}"
+        )
         permissions = response.json().get("permissions") if response.ok else None
         self.supports_conditional_update = bool(
             isinstance(permissions, dict) and permissions.get("push")
@@ -81,7 +85,10 @@ class GithubRepositoryProvider:
     def _file(
         self, owner: str, repo: str, revision: str, path: str
     ) -> tuple[bytes, str, bool] | None:
-        response = self._get(f"/repos/{owner}/{repo}/contents/{path}", ref=revision)
+        response = self._get(
+            f"/repos/{segment(owner)}/{segment(repo)}/contents/{segments(path)}",
+            ref=revision,
+        )
         if response.status_code == 404:
             return None
         response.raise_for_status()
@@ -89,9 +96,9 @@ class GithubRepositoryProvider:
         data = base64.b64decode(body.get("content", ""))
         directory, _, name = path.rpartition("/")
         tree = self._get(
-            f"/repos/{owner}/{repo}/git/trees/{revision}:{directory}"
+            f"/repos/{segment(owner)}/{segment(repo)}/git/trees/{segments(revision)}:{segments(directory)}"
             if directory
-            else f"/repos/{owner}/{repo}/git/trees/{revision}"
+            else f"/repos/{segment(owner)}/{segment(repo)}/git/trees/{segments(revision)}"
         )
         tree.raise_for_status()
         mode = next(
@@ -116,7 +123,9 @@ class GithubRepositoryProvider:
 
     # -- commit ------------------------------------------------------------
     def _head(self, owner: str, repo: str, branch: str) -> str:
-        response = self._get(f"/repos/{owner}/{repo}/git/ref/heads/{branch}")
+        response = self._get(
+            f"/repos/{segment(owner)}/{segment(repo)}/git/ref/heads/{segments(branch)}"
+        )
         response.raise_for_status()
         return str(response.json()["object"]["sha"])
 
@@ -156,8 +165,8 @@ class GithubRepositoryProvider:
             body["sha"] = blob_sha
         response = self._client._session.put(
             url=(
-                f"{self._client.url}/repos/{owner}/{repo}/contents/"
-                f"{commit.relative_path}"
+                f"{self._client.url}/repos/{segment(owner)}/{segment(repo)}/contents/"
+                f"{segments(commit.relative_path)}"
             ),
             json=body,
             headers=self._client.headers,
@@ -185,7 +194,9 @@ class GithubRepositoryProvider:
     def _lookup(self, repository_id: str, target_ref: str, key: str) -> EffectKeyLookup:
         owner, repo = _split(repository_id)
         response = self._get(
-            f"/repos/{owner}/{repo}/commits", sha=_branch(target_ref), per_page=100
+            f"/repos/{segment(owner)}/{segment(repo)}/commits",
+            sha=_branch(target_ref),
+            per_page=100,
         )
         response.raise_for_status()
         trailer = re.compile(rf"^Effect-Key: {re.escape(key)}$", re.MULTILINE)
