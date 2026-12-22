@@ -96,11 +96,10 @@ def _synthesize_tool_params(sig: inspect.Signature) -> dict[str, Any]:
 
 @pytest.mark.usefixtures("mock_session")
 def test_mcp_server_coverage():
-    from github_agent.mcp_server import get_mcp_instance
+    from scion_sdk.connector import build_server
 
     with patch("github_agent.auth.get_client"):
-        mcp_data = get_mcp_instance()
-        mcp = mcp_data[0] if isinstance(mcp_data, tuple) else mcp_data
+        mcp = build_server("github_agent", command_args=[])[1]
 
         async def run_tools():
             tool_objs = (

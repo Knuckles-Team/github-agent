@@ -39,7 +39,7 @@
       "Merge a pull request whose required checks are red.",
       "Delete a release tag that was published.",
       "Re-run a failing job more than once without reading its log.",
-      "Destructive or state-changing tools need the person's explicit agreement first: github_delete_branch, github_delete_commit_comment, github_delete_release, github_delete_review_comment, github_delete_workflow_run, github_merge_pull_request, github_pulls_enable_auto_merge, github_trigger_workflow_dispatch."
+      "Destructive or state-changing tools need the person's explicit agreement first: github_cancel_workflow_run, github_create_branch, github_create_commit_comment, github_create_content, github_create_pull_request, github_create_pull_request_review, github_create_release, github_create_review_comment, github_create_review_comment_reply, github_delete_branch, github_delete_commit_comment, github_delete_release, github_delete_review_comment, github_delete_workflow_run, github_merge_pull_request, github_pulls_disable_auto_merge, github_pulls_enable_auto_merge, github_request_reviewers, github_rerun_workflow_run, github_trigger_workflow_dispatch, github_update_commit_comment, github_update_content, github_update_pull_request, github_update_release, github_update_review_comment."
     ],
     "outputs": [
       "Pull request numbers with their state.",
@@ -179,14 +179,31 @@
     },
     "guardrails": {
       "approval_required": [
+        "github_cancel_workflow_run",
+        "github_create_branch",
+        "github_create_commit_comment",
+        "github_create_content",
+        "github_create_pull_request",
+        "github_create_pull_request_review",
+        "github_create_release",
+        "github_create_review_comment",
+        "github_create_review_comment_reply",
         "github_delete_branch",
         "github_delete_commit_comment",
         "github_delete_release",
         "github_delete_review_comment",
         "github_delete_workflow_run",
         "github_merge_pull_request",
+        "github_pulls_disable_auto_merge",
         "github_pulls_enable_auto_merge",
-        "github_trigger_workflow_dispatch"
+        "github_request_reviewers",
+        "github_rerun_workflow_run",
+        "github_trigger_workflow_dispatch",
+        "github_update_commit_comment",
+        "github_update_content",
+        "github_update_pull_request",
+        "github_update_release",
+        "github_update_review_comment"
       ],
       "never": [
         "Merge a pull request whose required checks are red.",

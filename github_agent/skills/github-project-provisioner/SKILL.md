@@ -17,7 +17,7 @@ Typed github_* tools take owner and repo explicitly; resolve both before acting.
 
 - Resolve owner and repo (and the pull request number) before any call.
 - Read first, then change, then read the object back.
-- Delete, remove and merge-class tools take confirm=true or an explicit request; ask first.
+- Every tool that changes GitHub takes confirm=true. Pass it only after the person agreed to that change.
 
 ## Steps
 

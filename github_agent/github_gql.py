@@ -24,6 +24,7 @@ class GraphQL:
         token: str | None = None,
         tls_profile: ResolvedTLSProfile | None = None,
         debug: bool = False,
+        read_only: bool = False,
     ):
         if not url:
             raise MissingParameterError("URL is required")
@@ -48,6 +49,7 @@ class GraphQL:
             auth=GraphQLAuth.bearer(token),
             tls_profile=self.tls_profile,
             tls_service="github",
+            read_only=read_only,
         )
 
     @property

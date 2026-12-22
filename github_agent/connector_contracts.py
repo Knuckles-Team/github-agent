@@ -73,6 +73,10 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 result=("result",),
                 refusals=(
                     Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                    Refusal(
                         "access_denied", "the credential lacks access to the system"
                     ),
                 ),
@@ -81,19 +85,34 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 "github_create_organization_repository",
                 params=("org", "name"),
                 result=("result",),
-                refusals=(),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                ),
             ),
             ToolStep(
                 "github_create_pages",
                 params=("owner", "repo"),
                 result=("result",),
-                refusals=(),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                ),
             ),
             ToolStep(
                 "github_create_repository",
                 params=("name",),
                 result=("result",),
-                refusals=(),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                ),
             ),
             ToolStep(
                 "github_get_branch_protection",
@@ -135,25 +154,48 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 "github_request_pages_build",
                 params=("owner", "repo"),
                 result=("result",),
-                refusals=(),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                ),
             ),
             ToolStep(
                 "github_update_branch_protection",
                 params=("owner", "repo", "branch", "protection_config"),
                 result=("result",),
-                refusals=(Refusal("not_found", "the named object does not exist"),),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                    Refusal("not_found", "the named object does not exist"),
+                ),
             ),
             ToolStep(
                 "github_update_pages",
                 params=("owner", "repo"),
                 result=("result",),
-                refusals=(Refusal("not_found", "the named object does not exist"),),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                    Refusal("not_found", "the named object does not exist"),
+                ),
             ),
             ToolStep(
                 "github_update_repository",
                 params=("owner", "repo"),
                 result=("result",),
-                refusals=(Refusal("not_found", "the named object does not exist"),),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                    Refusal("not_found", "the named object does not exist"),
+                ),
             ),
         ),
     ),
@@ -224,6 +266,10 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 result=("result",),
                 refusals=(
                     Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                    Refusal(
                         "access_denied", "the credential lacks access to the system"
                     ),
                 ),
@@ -232,7 +278,12 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 "github_create_issue_comment",
                 params=("owner", "repo", "issue_number", "body"),
                 result=("result",),
-                refusals=(),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                ),
             ),
             ToolStep(
                 "github_delete_issue_comment",
@@ -283,13 +334,25 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 "github_update_issue",
                 params=("owner", "repo", "number"),
                 result=("result",),
-                refusals=(Refusal("not_found", "the named object does not exist"),),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                    Refusal("not_found", "the named object does not exist"),
+                ),
             ),
             ToolStep(
                 "github_update_issue_comment",
                 params=("owner", "repo", "comment_id", "body"),
                 result=("result",),
-                refusals=(Refusal("not_found", "the named object does not exist"),),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                    Refusal("not_found", "the named object does not exist"),
+                ),
             ),
         ),
     ),
@@ -303,6 +366,10 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 result=("result",),
                 refusals=(
                     Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                    Refusal(
                         "access_denied", "the credential lacks access to the system"
                     ),
                 ),
@@ -311,13 +378,23 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 "github_create_content",
                 params=("owner", "repo", "path", "message", "content"),
                 result=("result",),
-                refusals=(),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                ),
             ),
             ToolStep(
                 "github_create_pull_request",
                 params=("owner", "repo", "title", "head", "base"),
                 result=("result",),
-                refusals=(),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                ),
             ),
             ToolStep(
                 "github_get_branch",
@@ -341,13 +418,24 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 "github_request_reviewers",
                 params=("owner", "repo", "number"),
                 result=("result",),
-                refusals=(),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                ),
             ),
             ToolStep(
                 "github_update_content",
                 params=("owner", "repo", "path", "message", "content", "sha"),
                 result=("result",),
-                refusals=(Refusal("not_found", "the named object does not exist"),),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                    Refusal("not_found", "the named object does not exist"),
+                ),
             ),
         ),
     ),
@@ -361,6 +449,10 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 result=("result",),
                 refusals=(
                     Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                    Refusal(
                         "access_denied", "the credential lacks access to the system"
                     ),
                 ),
@@ -369,19 +461,34 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 "github_create_pull_request_review",
                 params=("owner", "repo", "number"),
                 result=("result",),
-                refusals=(),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                ),
             ),
             ToolStep(
                 "github_create_review_comment",
                 params=("owner", "repo", "pull_number", "body"),
                 result=("result",),
-                refusals=(),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                ),
             ),
             ToolStep(
                 "github_create_review_comment_reply",
                 params=("owner", "repo", "pull_number", "comment_id", "body"),
                 result=("result",),
-                refusals=(),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                ),
             ),
             ToolStep(
                 "github_delete_commit_comment",
@@ -471,13 +578,25 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 "github_update_commit_comment",
                 params=("owner", "repo", "comment_id", "body"),
                 result=("result",),
-                refusals=(Refusal("not_found", "the named object does not exist"),),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                    Refusal("not_found", "the named object does not exist"),
+                ),
             ),
             ToolStep(
                 "github_update_review_comment",
                 params=("owner", "repo", "comment_id", "body"),
                 result=("result",),
-                refusals=(Refusal("not_found", "the named object does not exist"),),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                    Refusal("not_found", "the named object does not exist"),
+                ),
             ),
         ),
     ),
@@ -504,25 +623,46 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 "github_merge_pull_request",
                 params=("owner", "repo", "number"),
                 result=("result",),
-                refusals=(),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                ),
             ),
             ToolStep(
                 "github_pulls_disable_auto_merge",
                 params=("owner", "repo", "number"),
                 result=("result",),
-                refusals=(),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                ),
             ),
             ToolStep(
                 "github_pulls_enable_auto_merge",
                 params=("owner", "repo", "number"),
                 result=("result",),
-                refusals=(),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                ),
             ),
             ToolStep(
                 "github_update_pull_request",
                 params=("owner", "repo", "number"),
                 result=("result",),
-                refusals=(Refusal("not_found", "the named object does not exist"),),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                    Refusal("not_found", "the named object does not exist"),
+                ),
             ),
         ),
     ),
@@ -583,6 +723,10 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 result=("result",),
                 refusals=(
                     Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                    Refusal(
                         "access_denied", "the credential lacks access to the system"
                     ),
                 ),
@@ -603,13 +747,23 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 "github_rerun_workflow_run",
                 params=("owner", "repo", "run_id"),
                 result=("result",),
-                refusals=(),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                ),
             ),
             ToolStep(
                 "github_trigger_workflow_dispatch",
                 params=("owner", "repo", "workflow_id", "ref"),
                 result=("result",),
-                refusals=(),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                ),
             ),
         ),
     ),
@@ -644,7 +798,13 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 "github_update_dependabot_alert",
                 params=("owner", "repo", "alert_number", "state"),
                 result=("result",),
-                refusals=(Refusal("not_found", "the named object does not exist"),),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                    Refusal("not_found", "the named object does not exist"),
+                ),
             ),
         ),
     ),
@@ -657,6 +817,10 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 params=("owner", "repo", "tag_name"),
                 result=("result",),
                 refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
                     Refusal(
                         "access_denied", "the credential lacks access to the system"
                     ),
@@ -690,7 +854,13 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 "github_update_release",
                 params=("owner", "repo", "release_id"),
                 result=("result",),
-                refusals=(Refusal("not_found", "the named object does not exist"),),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                    Refusal("not_found", "the named object does not exist"),
+                ),
             ),
         ),
     ),
@@ -703,6 +873,10 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 params=("owner", "repo", "username"),
                 result=("result",),
                 refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
                     Refusal(
                         "access_denied", "the credential lacks access to the system"
                     ),
@@ -737,6 +911,10 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 params=("login", "admin"),
                 result=("result",),
                 refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
                     Refusal(
                         "access_denied", "the credential lacks access to the system"
                     ),
@@ -788,13 +966,24 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 "github_set_organization_membership",
                 params=("org", "username"),
                 result=("result",),
-                refusals=(),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                ),
             ),
             ToolStep(
                 "github_update_organization",
                 params=("org",),
                 result=("result",),
-                refusals=(Refusal("not_found", "the named object does not exist"),),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                    Refusal("not_found", "the named object does not exist"),
+                ),
             ),
         ),
     ),
@@ -829,7 +1018,26 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 ),
             ),
             ToolStep(
-                "github_graphql", params=("query",), result=("result",), refusals=()
+                "github_graphql",
+                params=("query",),
+                result=("result",),
+                refusals=(
+                    Refusal(
+                        "GRAPHQL_MUTATION_REFUSED",
+                        "the document holds a mutation or subscription",
+                    ),
+                ),
+            ),
+            ToolStep(
+                "github_graphql_mutation",
+                params=("mutation",),
+                result=("result",),
+                refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                ),
             ),
         ),
     ),
@@ -913,6 +1121,10 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 params=("thread_id",),
                 result=("result",),
                 refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
                     Refusal("not_found", "the named object does not exist"),
                     Refusal("unauthorized", "the credential lacks pull request write"),
                 ),
@@ -922,6 +1134,10 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 params=("body", "comment_id", "owner", "pull_number", "repo"),
                 result=("result",),
                 refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
                     Refusal("oversized", "the reply body is over 65,536 characters"),
                     Refusal("not_found", "the named object does not exist"),
                 ),
@@ -957,6 +1173,10 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 result=("result",),
                 refusals=(
                     Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                    Refusal(
                         "approval_required", "the owner approval reference is missing"
                     ),
                     Refusal(
@@ -970,6 +1190,10 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 params=("number", "owner", "repo"),
                 result=("result",),
                 refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
                     Refusal("not_found", "the named object does not exist"),
                     Refusal("unauthorized", "the credential lacks pull request write"),
                 ),
@@ -979,6 +1203,10 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 params=("confirm", "number", "owner", "repo"),
                 result=("result",),
                 refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
                     Refusal("not_found", "the named object does not exist"),
                     Refusal("unauthorized", "the credential lacks pull request write"),
                 ),
@@ -988,6 +1216,10 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 params=("number", "owner", "repo"),
                 result=("result",),
                 refusals=(
+                    Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
                     Refusal("not_found", "the named object does not exist"),
                     Refusal("unauthorized", "the credential lacks pull request write"),
                 ),
@@ -1031,6 +1263,10 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                 result=("result",),
                 refusals=(
                     Refusal(
+                        "confirmation_required",
+                        "the destructive call omits confirm=true",
+                    ),
+                    Refusal(
                         "OPERATION_UNAVAILABLE",
                         "a seam of the file effect is not configured",
                     ),
@@ -1051,6 +1287,20 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
         ),
     ),
 )
+
+#: The tools that the declaration of a client method does not cover. Three
+#: reads send GET only; "pull" and "run" are not an action there. The
+#: file reconcile reads the branch and changes only the connector's own ledger.
+EFFECTS = {
+    "github_discover_graphql_schema": "read",
+    "github_get_pull_request": "read",
+    "github_get_workflow_run": "read",
+    "github_get_workflow_run_jobs": "read",
+    "github_graphql": "read",
+    "github_ingest_pipelines": "write",
+    "github_ingest_repos": "write",
+    "github_repository_file_reconcile": "write",
+}
 
 LINKS: tuple[SurfaceLink, ...] = (
     SurfaceLink(
@@ -1272,7 +1522,11 @@ LINKS: tuple[SurfaceLink, ...] = (
     ),
     SurfaceLink(
         "query-graphql",
-        tools=("github_discover_graphql_schema", "github_graphql"),
+        tools=(
+            "github_discover_graphql_schema",
+            "github_graphql",
+            "github_graphql_mutation",
+        ),
         prompts=("github-mcp-operator", "github-mcp-triage-lead"),
         skills=("github-agent-operations", "github-tools"),
     ),

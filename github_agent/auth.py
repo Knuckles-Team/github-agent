@@ -100,11 +100,14 @@ def get_client(
 
 def get_graphql_client(
     tls_profile: ResolvedTLSProfile | None = None,
+    *,
+    read_only: bool = False,
 ):
     """Factory for the GitHub GraphQL client (parity with :func:`get_client`).
 
     Resolves the same ``GITHUB_URL`` / ``GITHUB_TOKEN`` / TLS profile and
     honours OIDC delegation, then returns a :class:`~github_agent.github_gql.GraphQL`.
+    ``read_only`` refuses a mutation before any request.
     """
     from github_agent.github_gql import GraphQL
 
@@ -120,4 +123,9 @@ def get_graphql_client(
         authorization = str(api.headers.get("Authorization", ""))
         token = authorization.removeprefix("Bearer ") or token
 
-    return GraphQL(url=instance, token=token, tls_profile=profile)
+    return GraphQL(url=instance, token=token, tls_profile=profile, read_only=read_only)
+
+
+def get_graphql_query_client():
+    """The GraphQL client that sends queries only."""
+    return get_graphql_client(read_only=True)

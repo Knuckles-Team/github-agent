@@ -1,6 +1,5 @@
 """GitHub Pages coverage: API client methods + the github_repos MCP actions."""
 
-import inspect
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -329,14 +328,3 @@ def make_pages_client():
     mock_request.model_dump.return_value = dict(BUILD_REQUEST_PAYLOAD)
     client.request_pages_build.return_value = MagicMock(data=mock_request)
     return client
-
-
-async def get_github_repos_tool():
-    from github_agent.mcp_server import get_mcp_instance
-
-    mcp = get_mcp_instance(action_dispatch=True)[0]
-    if inspect.iscoroutinefunction(mcp.list_tools):
-        tools = await mcp.list_tools()
-    else:
-        tools = mcp.list_tools()
-    return {t.name: t.fn for t in tools}["github_repos"]

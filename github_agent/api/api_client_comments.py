@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 from scion_sdk.exceptions import require_auth
+from scion_sdk.mcp.destructive import destructive_operation
 
 from github_agent.api.api_client_base import BaseApiClient
 from github_agent.github_response_models import Response
@@ -64,6 +65,7 @@ class Api(BaseApiClient):
         response.raise_for_status()
         return Response(response=response, data=response.json())
 
+    @destructive_operation
     @require_auth
     def create_issue_comment(
         self, owner: str, repo: str, issue_number: int, body: str
@@ -83,6 +85,7 @@ class Api(BaseApiClient):
         response.raise_for_status()
         return Response(response=response, data=response.json())
 
+    @destructive_operation
     @require_auth
     def update_issue_comment(
         self, owner: str, repo: str, comment_id: int, body: str
@@ -99,6 +102,7 @@ class Api(BaseApiClient):
         response.raise_for_status()
         return Response(response=response, data=response.json())
 
+    @destructive_operation
     @require_auth
     def delete_issue_comment(self, owner: str, repo: str, comment_id: int) -> Response:
         """Permanently delete an issue/PR comment.
@@ -164,6 +168,7 @@ class Api(BaseApiClient):
         response.raise_for_status()
         return Response(response=response, data=response.json())
 
+    @destructive_operation
     @require_auth
     def create_review_comment(
         self, owner: str, repo: str, pull_number: int, body: str, **kwargs
@@ -186,6 +191,7 @@ class Api(BaseApiClient):
         response.raise_for_status()
         return Response(response=response, data=response.json())
 
+    @destructive_operation
     @require_auth
     def create_review_comment_reply(
         self, owner: str, repo: str, pull_number: int, comment_id: int, body: str
@@ -210,6 +216,7 @@ class Api(BaseApiClient):
         response.raise_for_status()
         return Response(response=response, data=response.json())
 
+    @destructive_operation
     @require_auth
     def update_review_comment(
         self, owner: str, repo: str, comment_id: int, body: str
@@ -226,6 +233,7 @@ class Api(BaseApiClient):
         response.raise_for_status()
         return Response(response=response, data=response.json())
 
+    @destructive_operation
     @require_auth
     def delete_review_comment(self, owner: str, repo: str, comment_id: int) -> Response:
         """Permanently delete a pull-request review comment.
@@ -290,6 +298,7 @@ class Api(BaseApiClient):
         response.raise_for_status()
         return Response(response=response, data=response.json())
 
+    @destructive_operation
     @require_auth
     def create_commit_comment(
         self, owner: str, repo: str, sha: str, body: str, **kwargs
@@ -309,6 +318,7 @@ class Api(BaseApiClient):
         response.raise_for_status()
         return Response(response=response, data=response.json())
 
+    @destructive_operation
     @require_auth
     def update_commit_comment(
         self, owner: str, repo: str, comment_id: int, body: str
@@ -325,6 +335,7 @@ class Api(BaseApiClient):
         response.raise_for_status()
         return Response(response=response, data=response.json())
 
+    @destructive_operation
     @require_auth
     def delete_commit_comment(self, owner: str, repo: str, comment_id: int) -> Response:
         """Permanently delete a commit comment.

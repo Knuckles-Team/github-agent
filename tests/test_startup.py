@@ -1,30 +1,50 @@
+"""CONN-GITHUB-AGENT-CONNECTOR-IDENTITY-R003: the process that starts is the declared connector."""
+
+from __future__ import annotations
+
+import asyncio
 import runpy
 import sys
+from collections.abc import Callable
 from unittest.mock import patch
 
+import pytest
+import tomllib
+from fastmcp import FastMCP
+from scion_sdk.cli import serve
+from scion_sdk.connector import build_server
 
-def test_server_startup():
-    """Validates that __main__ delegates to the MCP server."""
-    with patch("github_agent.mcp_server.mcp_server") as mock_mcp_server:
-        test_args = ["__main__.py"]
-        with patch.object(sys, "argv", test_args):
-            runpy.run_module("github_agent.__main__", run_name="__main__")
-
-        mock_mcp_server.assert_called_once()
+pytestmark = pytest.mark.spec("CONN-GITHUB-AGENT-CONNECTOR-IDENTITY-R003")
 
 
-def test_mcp_server_main_startup():
-    """Validates that the mcp_server module can run under __main__."""
-    # runpy.run_module(..., run_name="__main__") re-executes the module's
-    # own argparse against the LIVE sys.argv, so any pytest flag (e.g.
-    # `-p no:randomly`) leaks in and is rejected by the module's CLI
-    # parser. Pin argv to a clean single-element list for the duration of
-    # the run so the module under test sees the same argv regardless of how
-    # pytest was invoked (mirrors the pattern already used above for
-    # `__main__`).
+def _module() -> None:
+    runpy.run_module("github_agent", run_name="__main__")
+
+
+@pytest.mark.parametrize("start", [serve, _module])
+def test_the_started_server_has_every_declared_tool(start: Callable[[], None]) -> None:
+    """The console script and ``python -m`` serve the same tools as the connector, the event normalizer included."""
+    started: list[FastMCP] = []
     with (
-        patch("fastmcp.FastMCP.run") as mock_run,
-        patch.object(sys, "argv", ["mcp_server.py"]),
+        patch.object(
+            FastMCP,
+            "run",
+            autospec=True,
+            side_effect=lambda server, *a, **k: started.append(server),
+        ),
+        patch.object(sys, "argv", ["github-mcp"]),
     ):
-        runpy.run_module("github_agent.mcp_server", run_name="__main__")
-        mock_run.assert_called_once_with(transport="stdio")
+        start()
+    declared = build_server("github_agent", command_args=[])[1]
+    names = {tool.name for tool in asyncio.run(started[0].list_tools())}
+    assert names == {tool.name for tool in asyncio.run(declared.list_tools())}
+    assert "github_normalize_scm_event" in names
+
+
+def test_the_console_script_starts_the_declared_connector(
+    pytestconfig: pytest.Config,
+) -> None:
+    project = tomllib.loads(
+        (pytestconfig.rootpath / "pyproject.toml").read_text(encoding="utf-8")
+    )
+    assert project["project"]["scripts"] == {"github-mcp": "scion_sdk.cli:serve"}

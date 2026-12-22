@@ -4,6 +4,7 @@ from scion_sdk.exceptions import (
     ParameterError,
     require_auth,
 )
+from scion_sdk.mcp.destructive import destructive_operation
 
 from github_agent.api.api_client_base import BaseApiClient
 from github_agent.github_input_models import (
@@ -37,6 +38,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
 
+    @destructive_operation
     @require_auth
     def create_content(
         self, owner: str, repo: str, path: str, message: str, content: str, **kwargs
@@ -58,6 +60,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
 
+    @destructive_operation
     @require_auth
     def update_content(
         self,
@@ -86,6 +89,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
 
+    @destructive_operation
     @require_auth
     def delete_content(
         self, owner: str, repo: str, path: str, message: str, sha: str, **kwargs

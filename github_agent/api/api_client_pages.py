@@ -5,6 +5,7 @@ from scion_sdk.exceptions import (
     ParameterError,
     require_auth,
 )
+from scion_sdk.mcp.destructive import destructive_operation
 
 from github_agent.api.api_client_base import BaseApiClient
 from github_agent.github_input_models import (
@@ -65,6 +66,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
 
+    @destructive_operation
     @require_auth
     def create_pages(
         self,
@@ -114,6 +116,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
 
+    @destructive_operation
     @require_auth
     def update_pages(self, owner: str, repo: str, **kwargs) -> Response:
         """Update the GitHub Pages configuration for a repository.
@@ -146,6 +149,7 @@ class Api(BaseApiClient):
         response.raise_for_status()
         return Response(response=response, data={"status": "pages_updated"})
 
+    @destructive_operation
     @require_auth
     def delete_pages(self, owner: str, repo: str) -> Response:
         """Disable GitHub Pages for a repository and delete the site.
@@ -198,6 +202,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
 
+    @destructive_operation
     @require_auth
     def request_pages_build(self, owner: str, repo: str) -> Response:
         """Request a fresh GitHub Pages build without pushing a commit.

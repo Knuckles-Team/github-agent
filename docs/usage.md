@@ -11,8 +11,14 @@ Once [deployed](deployment.md), the server registers one typed tool per GitHub o
 (`github_get_repositories`, `github_create_issue`, `github_get_pull_requests`,
 `github_merge_pull_request`, `github_get_workflow_runs`, ...), plus
 `github_pulls_enable_auto_merge`, `github_pulls_disable_auto_merge`, `github_graphql`,
-`github_discover_graphql_schema` and the ingestion tools. Delete, remove and other
-destructive tools take `confirm=true`.
+`github_graphql_mutation`, `github_discover_graphql_schema` and the ingestion tools.
+
+Every tool that changes something on GitHub is served as destructive: a comment, a label
+or a review as well as a merge or a delete. Such a call needs an approval from the gateway
+and `confirm=true`; without both it is refused and sends nothing. A tool
+that only reads needs no confirmation. The ingestion tools change only the graph and
+need none either. `github_graphql` runs queries only; a mutation goes through
+`github_graphql_mutation`.
 
 Example agent prompts that map onto these tools:
 

@@ -73,6 +73,10 @@ The GitHub repository records join with the classes other fleet connectors serve
 - SHACL: every Issue names exactly one repository
 - UQL: SELECT ?i ?a WHERE { ?i core:belongsToRepository ?r . ?r core:hasLinkKey ?k . ?a core:securesRepository ?k }
 
+## Overlap check
+
+Considered: `gitlab-api` (the same work on another forge, with its own API, credentials and identifiers) and `repository-manager` (local checkouts and worktrees, no forge records). Neither serves GitHub, so this connector does.
+
 ## Assumptions
 
 - The SDK provides the change-proposal records, the normalizer protocol and the approval flag of `SCION-SCM`.

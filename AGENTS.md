@@ -26,13 +26,15 @@ Tool-neutral rules for any AI agent or human working in this repository. This bl
     - `skills/`: Directory containing modular agent skills (if applicable).
 
 ### GraphQL tools (`GRAPHQLTOOL`, `CONCEPT:GH-OS.governance.gh-12`)
-The `graphql` tool domain (`register_graphql_tools` → `GRAPHQLTOOL`) exposes two tools
+The `graphql` tool domain (`register_graphql_tools` → `GRAPHQLTOOL`) exposes three tools
 backed by `github_gql.GraphQL` + `get_graphql_client` (GitHub's `/graphql` endpoint):
 
-- `github_graphql(query, variables, operation_name)` — run any GraphQL query/mutation. A
+- `github_graphql(query, variables, operation_name)` — run a GraphQL query; a mutation is refused. A
   single **aliased** query can fan out across multiple repositories (e.g. fetch the latest-commit
   CI/`statusCheckRollup` for the whole fleet in **one call** instead of one REST request per
   repo). Prefer it for cross-repo/org-wide reads.
+- `github_graphql_mutation(mutation, variables, operation_name, confirm)` — run a mutation;
+  destructive, so it asks for a confirmation.
 - `github_discover_graphql_schema(type_name?)` — live schema introspection (types/fields).
 
 Endpoint is derived from `GITHUB_URL`: `api.github.com` → `/graphql`; GitHub Enterprise

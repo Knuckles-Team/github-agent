@@ -37,7 +37,7 @@
       "Delete a repository that has open pull requests or recent pushes without a named request.",
       "Grant admin permission where write suffices.",
       "Weaken branch protection on the default branch.",
-      "Destructive or state-changing tools need the person's explicit agreement first: github_delete_branch_protection, github_delete_organization, github_delete_pages, github_delete_repo_secret, github_delete_repository, github_remove_collaborator, github_remove_organization_member, github_set_organization_membership, github_update_branch_protection."
+      "Destructive or state-changing tools need the person's explicit agreement first: github_add_collaborator, github_create_or_update_repo_secret, github_create_organization, github_create_organization_repository, github_create_pages, github_create_repository, github_delete_branch_protection, github_delete_organization, github_delete_pages, github_delete_repo_secret, github_delete_repository, github_remove_collaborator, github_remove_organization_member, github_request_pages_build, github_set_organization_membership, github_update_branch_protection, github_update_organization, github_update_pages, github_update_repository."
     ],
     "outputs": [
       "Repositories created or retired with their settings.",
@@ -146,6 +146,12 @@
     },
     "guardrails": {
       "approval_required": [
+        "github_add_collaborator",
+        "github_create_or_update_repo_secret",
+        "github_create_organization",
+        "github_create_organization_repository",
+        "github_create_pages",
+        "github_create_repository",
         "github_delete_branch_protection",
         "github_delete_organization",
         "github_delete_pages",
@@ -153,8 +159,12 @@
         "github_delete_repository",
         "github_remove_collaborator",
         "github_remove_organization_member",
+        "github_request_pages_build",
         "github_set_organization_membership",
-        "github_update_branch_protection"
+        "github_update_branch_protection",
+        "github_update_organization",
+        "github_update_pages",
+        "github_update_repository"
       ],
       "never": [
         "Delete a repository that has open pull requests or recent pushes without a named request.",

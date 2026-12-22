@@ -5,6 +5,7 @@ from scion_sdk.exceptions import (
     ParameterError,
     require_auth,
 )
+from scion_sdk.mcp.destructive import destructive_operation
 
 from github_agent.api.api_client_base import BaseApiClient
 from github_agent.github_input_models import (
@@ -48,6 +49,7 @@ class Api(BaseApiClient):
                 raise ParameterError(f"Repository {owner}/{repo} not found") from e
             raise
 
+    @destructive_operation
     @require_auth
     def create_repository(self, name: str, **kwargs) -> Response:
         """Create a repository for the authenticated user, or for an organization when 'org' is given.
@@ -80,6 +82,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
 
+    @destructive_operation
     @require_auth
     def delete_repository(self, owner: str, repo: str) -> Response:
         """Delete a repository."""
@@ -90,6 +93,7 @@ class Api(BaseApiClient):
         response.raise_for_status()
         return Response(response=response, data={"status": "deleted"})
 
+    @destructive_operation
     @require_auth
     def update_repository(self, owner: str, repo: str, **kwargs) -> Response:
         """Update a repository."""
@@ -129,6 +133,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
 
+    @destructive_operation
     @require_auth
     def add_collaborator(
         self, owner: str, repo: str, username: str, permission: str | None = None
@@ -151,6 +156,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
 
+    @destructive_operation
     @require_auth
     def remove_collaborator(self, owner: str, repo: str, username: str) -> Response:
         """Remove a collaborator from a repository."""
@@ -181,6 +187,7 @@ class Api(BaseApiClient):
         response.raise_for_status()
         return Response(response=response, data=response.json())
 
+    @destructive_operation
     @require_auth
     def create_or_update_repo_secret(
         self, owner: str, repo: str, secret_name: str, encrypted_value: str, key_id: str
@@ -197,6 +204,7 @@ class Api(BaseApiClient):
             response=response, data=response.json() if response.content else {}
         )
 
+    @destructive_operation
     @require_auth
     def delete_repo_secret(self, owner: str, repo: str, secret_name: str) -> Response:
         """Delete a repository Actions secret."""
