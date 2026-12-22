@@ -2,7 +2,7 @@
 name: github-agent-operations
 skill_type: skill
 description: >-
-  Operate github-agent through its governed MCP and Arbora capabilities: find repositories, review CI, publish releases, run GraphQL reads. Use when a request needs this provider's read, change, ingestion or troubleshooting workflows. Do NOT use where a focused github-* skill matches.
+  Operate github-agent through its governed MCP and Arbora capabilities: find repositories, review CI, publish releases, run GraphQL reads. Use when a request needs this provider's read, change, ingestion or troubleshooting workflows. Do NOT use where a more focused GitHub skill matches.
 license: MIT
 tags: []
 metadata:
