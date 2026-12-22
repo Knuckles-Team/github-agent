@@ -57,13 +57,12 @@ The package index also has a 2.6.0. It was published on 2026-11-12 from the code
 - Require `scion-sdk[mcp,graphql]>=0.9.0`; `uv.lock` relocked.
 - The condensed action-routed `github_<domain>` tool modules and their tests are removed; `github_pulls_enable_auto_merge` and `github_pulls_disable_auto_merge` are typed tools, and the ingestion tools take typed arguments instead of `params_json`.
 
-## [0.2.55] - 2026-04-29
-
-### Added
--
+## [2.4.10] - 2026-10-30
 
 ### Changed
 - Require scion-sdk>=0.6.4,<0.7.0; tests lint-clean (bare except, import order).
+
+## [1.4.2] - 2026-07-19
 
 ### Fixed
 - `create_repository` (`github_agent/api/api_client_repos.py`) silently
@@ -77,6 +76,8 @@ The package index also has a 2.6.0. It was published on 2026-11-12 from the code
   (`org` is used only as the URL path segment and is never sent in the
   JSON body) — matching the existing `create_organization_repository`
   endpoint. Calling with no `org` kwarg is unchanged (still `/user/repos`).
+
+## [0.2.55] - 2026-04-29
 
 ### Added
 - Initial release
