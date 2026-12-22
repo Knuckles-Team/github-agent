@@ -24,7 +24,7 @@ Typed github_* tools take owner and repo explicitly; resolve both before acting.
 1. Check whether the repository exists with `github_get_repository`(owner, repo). Verify the 200 or 404 outcome decides create versus update.
 2. Create it with `github_create_repository`(name) or update it with `github_update_repository`(owner, repo). Verify with `github_get_repository` that the settings match.
 3. Protect the default branch with `github_update_branch_protection`(owner, repo, branch). Verify with `github_get_branch_protection`(owner, repo, branch).
-4. Add the pipeline files with `github_create_content`(owner, repo, path, message, content). Verify with `github_get_contents`(owner, repo, path).
+4. Add the pipeline files with `github_create_content`(owner, repo, path, message, content, branch). Verify with `github_get_contents`(owner, repo, path).
 5. Enable Pages with `python scripts/enable_pages.py` or `github_create_pages`(owner, repo). Verify with `github_get_pages`(owner, repo) that the site reports a build.
 
 ## Failure recovery

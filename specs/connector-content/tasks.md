@@ -79,3 +79,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T073 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R012 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
 - [x] T074 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R020 Declare the effect of every tool and bind the reviewed list.
 - [x] T075 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R021 Split the GraphQL tool into a query tool and a mutation tool.
+- [x] T076 [US1] CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R022 Require the branch of a file commit and the event of a review.

@@ -72,7 +72,7 @@ Every operation is one typed tool; there are no action-routed tools.
 | `github_cancel_workflow_run` | `APITOOL` | Cancel a workflow run. |
 | `github_create_branch` | `APITOOL` | Create a new branch in a repository (using git ref creation). |
 | `github_create_commit_comment` | `APITOOL` | Create a comment on a commit. |
-| `github_create_content` | `APITOOL` | Create a file in a repository. |
+| `github_create_content` | `APITOOL` | Create a file on the named branch of a repository. |
 | `github_create_issue` | `APITOOL` | Create a new issue in a repository. |
 | `github_create_issue_comment` | `APITOOL` | Create a comment on an issue or pull request. |
 | `github_create_or_update_repo_secret` | `APITOOL` | Create or update a repository Actions secret. |
@@ -88,7 +88,7 @@ Every operation is one typed tool; there are no action-routed tools.
 | `github_delete_branch` | `APITOOL` | Delete a branch in a repository. |
 | `github_delete_branch_protection` | `APITOOL` | Delete branch protection configuration. |
 | `github_delete_commit_comment` | `APITOOL` | Permanently delete a commit comment. |
-| `github_delete_content` | `APITOOL` | Delete a file in a repository. |
+| `github_delete_content` | `APITOOL` | Delete a file on the named branch of a repository. |
 | `github_delete_issue_comment` | `APITOOL` | Permanently delete an issue/PR comment. |
 | `github_delete_organization` | `APITOOL` | Schedule an organization for deletion. IRREVERSIBLE. |
 | `github_delete_pages` | `APITOOL` | Disable GitHub Pages for a repository and delete the site. |
@@ -153,7 +153,7 @@ Every operation is one typed tool; there are no action-routed tools.
 | `github_trigger_workflow_dispatch` | `APITOOL` | Trigger a workflow dispatch event. |
 | `github_update_branch_protection` | `APITOOL` | Update branch protection configuration. |
 | `github_update_commit_comment` | `APITOOL` | Edit a commit comment. |
-| `github_update_content` | `APITOOL` | Update a file in a repository. |
+| `github_update_content` | `APITOOL` | Update a file on the named branch of a repository. |
 | `github_update_dependabot_alert` | `APITOOL` | Update the state of a Dependabot alert. |
 | `github_update_issue` | `APITOOL` | Update an issue in a repository. |
 | `github_update_issue_comment` | `APITOOL` | Edit an issue/PR comment. |

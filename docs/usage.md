@@ -20,6 +20,10 @@ that only reads needs no confirmation. The ingestion tools change only the graph
 need none either. `github_graphql` runs queries only; a mutation goes through
 `github_graphql_mutation`.
 
+A call that creates, updates or deletes a file names its `branch`, and a review states its
+`event`. Neither has a default, because GitHub would commit to the default branch, and an
+approval can satisfy a merge rule.
+
 Example agent prompts that map onto these tools:
 
 - *"List my repositories"* -> `github_get_repositories`

@@ -24,7 +24,7 @@ Typed github_* tools take owner and repo explicitly; resolve both before acting.
 ## Steps
 
 1. Confirm the head and base branches with `github_get_branches`(owner, repo). Verify both names exist.
-2. Create the head branch if needed with `github_create_branch`(owner, repo, branch, ref) and commit files with `github_create_content`(owner, repo, path, message, content). Verify with `github_get_branch`(owner, repo, branch).
+2. Create the head branch if needed with `github_create_branch`(owner, repo, branch, ref) and commit files with `github_create_content`(owner, repo, path, message, content, branch). Verify with `github_get_branch`(owner, repo, branch).
 3. Open the PR with `github_create_pull_request`(owner, repo, title, head, base). Verify the response returns a PR number and URL.
 4. Request reviewers with `github_request_reviewers`(owner, repo, number, reviewers). Verify with `github_get_pull_request`(owner, repo, number) that they are listed.
 
@@ -43,10 +43,10 @@ Typed github_* tools take owner and repo explicitly; resolve both before acting.
 Branch, commit content and open a pull request. Contract steps, in order:
 
 1. `github_create_branch`(owner, repo, branch, ref)
-2. `github_create_content`(owner, repo, path, message, content; optional params_json)
+2. `github_create_content`(owner, repo, path, message, content, branch; optional params_json)
 3. `github_create_pull_request`(owner, repo, title, head, base; optional params_json)
 4. `github_get_branch`(owner, repo, branch)
 5. `github_get_branches`(owner, repo; optional max_pages, page, per_page, api_parameters, branch)
 6. `github_get_contents`(owner, repo, path; optional max_pages, page, per_page, api_parameters, ref)
 7. `github_request_reviewers`(owner, repo, number; optional reviewers, team_reviewers)
-8. `github_update_content`(owner, repo, path, message, content, sha; optional params_json)
+8. `github_update_content`(owner, repo, path, message, content, sha, branch; optional params_json)
