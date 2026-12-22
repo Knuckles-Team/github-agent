@@ -4,6 +4,7 @@ from scion_sdk.mcp.destructive import destructive_operation
 
 from github_agent.api.api_client_base import BaseApiClient
 from github_agent.github_response_models import Response
+from github_agent.request_paths import segment
 from github_agent.scm_records import ScmRefusal, checked
 
 MAX_REPLY_BODY = 65_536
@@ -27,7 +28,7 @@ class Api(BaseApiClient):
         """
         params = {k: v for k, v in filters.items() if v is not None}
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/issues/{issue_number}/comments",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/issues/{segment(issue_number)}/comments",
             params=params or None,
             headers=self.headers,
         )
@@ -45,7 +46,7 @@ class Api(BaseApiClient):
         """
         params = {k: v for k, v in filters.items() if v is not None}
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/issues/comments",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/issues/comments",
             params=params or None,
             headers=self.headers,
         )
@@ -59,7 +60,7 @@ class Api(BaseApiClient):
         GET /repos/{owner}/{repo}/issues/comments/{comment_id}.
         """
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/issues/comments/{comment_id}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/issues/comments/{segment(comment_id)}",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -78,7 +79,7 @@ class Api(BaseApiClient):
         create_review_comment).
         """
         response = self._session.post(
-            url=f"{self.url}/repos/{owner}/{repo}/issues/{issue_number}/comments",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/issues/{segment(issue_number)}/comments",
             json={"body": body},
             headers=self.headers,
         )
@@ -95,7 +96,7 @@ class Api(BaseApiClient):
         PATCH /repos/{owner}/{repo}/issues/comments/{comment_id}.
         """
         response = self._session.patch(
-            url=f"{self.url}/repos/{owner}/{repo}/issues/comments/{comment_id}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/issues/comments/{segment(comment_id)}",
             json={"body": body},
             headers=self.headers,
         )
@@ -110,7 +111,7 @@ class Api(BaseApiClient):
         DELETE /repos/{owner}/{repo}/issues/comments/{comment_id} (HTTP 204).
         """
         response = self._session.delete(
-            url=f"{self.url}/repos/{owner}/{repo}/issues/comments/{comment_id}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/issues/comments/{segment(comment_id)}",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -130,7 +131,7 @@ class Api(BaseApiClient):
         """
         params = {k: v for k, v in filters.items() if v is not None}
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/pulls/{pull_number}/comments",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pulls/{segment(pull_number)}/comments",
             params=params or None,
             headers=self.headers,
         )
@@ -148,7 +149,7 @@ class Api(BaseApiClient):
         """
         params = {k: v for k, v in filters.items() if v is not None}
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/pulls/comments",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pulls/comments",
             params=params or None,
             headers=self.headers,
         )
@@ -162,7 +163,7 @@ class Api(BaseApiClient):
         GET /repos/{owner}/{repo}/pulls/comments/{comment_id}.
         """
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/pulls/comments/{comment_id}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pulls/comments/{segment(comment_id)}",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -184,7 +185,7 @@ class Api(BaseApiClient):
         """
         payload = {"body": body, **kwargs}
         response = self._session.post(
-            url=f"{self.url}/repos/{owner}/{repo}/pulls/{pull_number}/comments",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pulls/{segment(pull_number)}/comments",
             json=payload,
             headers=self.headers,
         )
@@ -206,8 +207,8 @@ class Api(BaseApiClient):
             raise ScmRefusal("oversized", f"body is over {MAX_REPLY_BODY} characters")
         response = self._session.post(
             url=(
-                f"{self.url}/repos/{owner}/{repo}/pulls/{pull_number}/comments/"
-                f"{comment_id}/replies"
+                f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pulls/{segment(pull_number)}/comments/"
+                f"{segment(comment_id)}/replies"
             ),
             json={"body": body},
             headers=self.headers,
@@ -226,7 +227,7 @@ class Api(BaseApiClient):
         PATCH /repos/{owner}/{repo}/pulls/comments/{comment_id}.
         """
         response = self._session.patch(
-            url=f"{self.url}/repos/{owner}/{repo}/pulls/comments/{comment_id}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pulls/comments/{segment(comment_id)}",
             json={"body": body},
             headers=self.headers,
         )
@@ -241,7 +242,7 @@ class Api(BaseApiClient):
         DELETE /repos/{owner}/{repo}/pulls/comments/{comment_id} (HTTP 204).
         """
         response = self._session.delete(
-            url=f"{self.url}/repos/{owner}/{repo}/pulls/comments/{comment_id}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pulls/comments/{segment(comment_id)}",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -261,7 +262,7 @@ class Api(BaseApiClient):
         """
         params = {k: v for k, v in filters.items() if v is not None}
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/commits/{sha}/comments",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/commits/{segment(sha)}/comments",
             params=params or None,
             headers=self.headers,
         )
@@ -278,7 +279,7 @@ class Api(BaseApiClient):
         """
         params = {k: v for k, v in filters.items() if v is not None}
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/comments",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/comments",
             params=params or None,
             headers=self.headers,
         )
@@ -292,7 +293,7 @@ class Api(BaseApiClient):
         GET /repos/{owner}/{repo}/comments/{comment_id}.
         """
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/comments/{comment_id}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/comments/{segment(comment_id)}",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -311,7 +312,7 @@ class Api(BaseApiClient):
         """
         payload = {"body": body, **kwargs}
         response = self._session.post(
-            url=f"{self.url}/repos/{owner}/{repo}/commits/{sha}/comments",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/commits/{segment(sha)}/comments",
             json=payload,
             headers=self.headers,
         )
@@ -328,7 +329,7 @@ class Api(BaseApiClient):
         PATCH /repos/{owner}/{repo}/comments/{comment_id}.
         """
         response = self._session.patch(
-            url=f"{self.url}/repos/{owner}/{repo}/comments/{comment_id}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/comments/{segment(comment_id)}",
             json={"body": body},
             headers=self.headers,
         )
@@ -343,7 +344,7 @@ class Api(BaseApiClient):
         DELETE /repos/{owner}/{repo}/comments/{comment_id} (HTTP 204).
         """
         response = self._session.delete(
-            url=f"{self.url}/repos/{owner}/{repo}/comments/{comment_id}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/comments/{segment(comment_id)}",
             headers=self.headers,
         )
         response.raise_for_status()

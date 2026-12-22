@@ -19,6 +19,7 @@ from github_agent.github_response_models import (
     Repository,
     Response,
 )
+from github_agent.request_paths import segment
 
 
 class Api(BaseApiClient):
@@ -38,7 +39,7 @@ class Api(BaseApiClient):
         """Get a specific repository."""
         try:
             response = self._session.get(
-                url=f"{self.url}/repos/{owner}/{repo}",
+                url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}",
                 headers=self.headers,
             )
             response.raise_for_status()
@@ -70,7 +71,11 @@ class Api(BaseApiClient):
         try:
             org = kwargs.pop("org", None)
             payload = {"name": name, **kwargs}
-            url = f"{self.url}/orgs/{org}/repos" if org else f"{self.url}/user/repos"
+            url = (
+                f"{self.url}/orgs/{segment(org)}/repos"
+                if org
+                else f"{self.url}/user/repos"
+            )
             response = self._session.post(
                 url=url,
                 json=payload,
@@ -87,7 +92,7 @@ class Api(BaseApiClient):
     def delete_repository(self, owner: str, repo: str) -> Response:
         """Delete a repository."""
         response = self._session.delete(
-            url=f"{self.url}/repos/{owner}/{repo}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -99,7 +104,7 @@ class Api(BaseApiClient):
         """Update a repository."""
         try:
             response = self._session.patch(
-                url=f"{self.url}/repos/{owner}/{repo}",
+                url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}",
                 json=kwargs,
                 headers=self.headers,
             )
@@ -113,7 +118,9 @@ class Api(BaseApiClient):
     def get_org_repos(self, **kwargs) -> Response:
         """List repositories for an organization."""
         model = OrgRepoModel(**kwargs)
-        response, data = self._fetch_all_pages(f"/orgs/{model.org}/repos", model)
+        response, data = self._fetch_all_pages(
+            f"/orgs/{segment(model.org)}/repos", model
+        )
         try:
             parsed_data = [Repository(**item) for item in data]
             return Response(response=response, data=parsed_data)
@@ -125,7 +132,7 @@ class Api(BaseApiClient):
         """List collaborators for a repository."""
         model = CollaboratorModel(**kwargs)
         response, data = self._fetch_all_pages(
-            f"/repos/{model.owner}/{model.repo}/collaborators", model
+            f"/repos/{segment(model.owner)}/{segment(model.repo)}/collaborators", model
         )
         try:
             parsed_data = [Collaborator(**item) for item in data]
@@ -144,7 +151,7 @@ class Api(BaseApiClient):
             payload["permission"] = permission
         try:
             response = self._session.put(
-                url=f"{self.url}/repos/{owner}/{repo}/collaborators/{username}",
+                url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/collaborators/{segment(username)}",
                 json=payload,
                 headers=self.headers,
             )
@@ -161,7 +168,7 @@ class Api(BaseApiClient):
     def remove_collaborator(self, owner: str, repo: str, username: str) -> Response:
         """Remove a collaborator from a repository."""
         response = self._session.delete(
-            url=f"{self.url}/repos/{owner}/{repo}/collaborators/{username}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/collaborators/{segment(username)}",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -171,7 +178,7 @@ class Api(BaseApiClient):
     def get_repo_secret_public_key(self, owner: str, repo: str) -> Response:
         """Get the public key for encrypting repository Actions secrets."""
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/actions/secrets/public-key",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/actions/secrets/public-key",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -181,7 +188,7 @@ class Api(BaseApiClient):
     def get_repo_secrets(self, owner: str, repo: str) -> Response:
         """List repository Actions secrets names."""
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/actions/secrets",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/actions/secrets",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -195,7 +202,7 @@ class Api(BaseApiClient):
         """Create or update a repository Actions secret."""
         payload = {"encrypted_value": encrypted_value, "key_id": key_id}
         response = self._session.put(
-            url=f"{self.url}/repos/{owner}/{repo}/actions/secrets/{secret_name}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/actions/secrets/{segment(secret_name)}",
             json=payload,
             headers=self.headers,
         )
@@ -209,7 +216,7 @@ class Api(BaseApiClient):
     def delete_repo_secret(self, owner: str, repo: str, secret_name: str) -> Response:
         """Delete a repository Actions secret."""
         response = self._session.delete(
-            url=f"{self.url}/repos/{owner}/{repo}/actions/secrets/{secret_name}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/actions/secrets/{segment(secret_name)}",
             headers=self.headers,
         )
         response.raise_for_status()

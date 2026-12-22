@@ -11,6 +11,7 @@ from github_agent.github_response_models import (
     Release,
     Response,
 )
+from github_agent.request_paths import segment
 
 
 class Api(BaseApiClient):
@@ -18,7 +19,7 @@ class Api(BaseApiClient):
     def get_releases(self, owner: str, repo: str) -> Response:
         """List repository releases."""
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/releases",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/releases",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -35,7 +36,7 @@ class Api(BaseApiClient):
     def get_release(self, owner: str, repo: str, release_id: int) -> Response:
         """Get a single repository release."""
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/releases/{release_id}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/releases/{segment(release_id)}",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -68,7 +69,7 @@ class Api(BaseApiClient):
         if body:
             payload["body"] = body
         response = self._session.post(
-            url=f"{self.url}/repos/{owner}/{repo}/releases",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/releases",
             json=payload,
             headers=self.headers,
         )
@@ -86,7 +87,7 @@ class Api(BaseApiClient):
     ) -> Response:
         """Update (PATCH) a repository release."""
         response = self._session.patch(
-            url=f"{self.url}/repos/{owner}/{repo}/releases/{release_id}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/releases/{segment(release_id)}",
             json=kwargs,
             headers=self.headers,
         )
@@ -102,7 +103,7 @@ class Api(BaseApiClient):
     def delete_release(self, owner: str, repo: str, release_id: int) -> Response:
         """Delete a repository release."""
         response = self._session.delete(
-            url=f"{self.url}/repos/{owner}/{repo}/releases/{release_id}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/releases/{segment(release_id)}",
             headers=self.headers,
         )
         response.raise_for_status()

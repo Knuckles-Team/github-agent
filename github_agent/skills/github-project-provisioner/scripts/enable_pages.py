@@ -3,6 +3,7 @@ import re
 import sys
 
 from github_agent.github_http import github_json_request
+from github_agent.request_paths import segment
 
 REPOSITORY_PART_RE = re.compile(r"^[A-Za-z0-9_.-]{1,100}$")
 
@@ -26,7 +27,7 @@ def enable_pages(owner, repo):
     try:
         status, _ = github_json_request(
             "POST",
-            f"/repos/{owner}/{repo}/pages",
+            f"/repos/{segment(owner)}/{segment(repo)}/pages",
             token,
             {"build_type": "workflow"},
         )

@@ -13,6 +13,7 @@ from github_agent.github_response_models import (
     Commit,
     Response,
 )
+from github_agent.request_paths import segment, segments
 from github_agent.scm_records import (
     ScmRefusal,
     checked,
@@ -28,7 +29,7 @@ class Api(BaseApiClient):
         model = CommitModel(**kwargs)
         try:
             response, data = self._fetch_all_pages(
-                f"/repos/{model.owner}/{model.repo}/commits", model
+                f"/repos/{segment(model.owner)}/{segment(model.repo)}/commits", model
             )
             parsed_data = [Commit(**item) for item in data]
             return Response(response=response, data=parsed_data)
@@ -39,7 +40,7 @@ class Api(BaseApiClient):
     def get_commit(self, owner: str, repo: str, sha: str) -> Response:
         """Get a single commit in a repository."""
         response = self._session.get(
-            url=f"{self.url}/repos/{owner}/{repo}/commits/{sha}",
+            url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/commits/{segments(sha)}",
             headers=self.headers,
         )
         response.raise_for_status()
@@ -54,7 +55,7 @@ class Api(BaseApiClient):
         if number is None:
             found = checked(
                 self._session.get(
-                    url=f"{self.url}/repos/{owner}/{repo}/commits/{ref}/pulls",
+                    url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/commits/{segments(ref)}/pulls",
                     headers=self.headers,
                 )
             ).json()
@@ -63,7 +64,7 @@ class Api(BaseApiClient):
             number = int(found[0]["number"])
         pull = checked(
             self._session.get(
-                url=f"{self.url}/repos/{owner}/{repo}/pulls/{number}",
+                url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/pulls/{segment(number)}",
                 headers=self.headers,
             )
         ).json()
@@ -86,7 +87,7 @@ class Api(BaseApiClient):
         """
         response = checked(
             self._session.get(
-                url=f"{self.url}/repos/{owner}/{repo}/commits/{ref}/check-runs",
+                url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/commits/{segments(ref)}/check-runs",
                 params={"page": page, "per_page": min(int(per_page), 100)},
                 headers=self.headers,
             )
@@ -107,7 +108,7 @@ class Api(BaseApiClient):
         """
         data = checked(
             self._session.get(
-                url=f"{self.url}/repos/{owner}/{repo}/commits/{ref}/status",
+                url=f"{self.url}/repos/{segment(owner)}/{segment(repo)}/commits/{segments(ref)}/status",
                 headers=self.headers,
             )
         ).json()
