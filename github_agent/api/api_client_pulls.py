@@ -41,6 +41,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
 
+    @destructive_operation
     @require_auth
     def create_pull_request(
         self, owner: str, repo: str, title: str, head: str, base: str, **kwargs
@@ -59,6 +60,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
 
+    @destructive_operation
     @require_auth
     def update_pull_request(
         self, owner: str, repo: str, number: int, **kwargs
@@ -90,6 +92,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
 
+    @destructive_operation
     @require_auth
     def create_pull_request_review(
         self,
@@ -144,6 +147,7 @@ class Api(BaseApiClient):
         response.raise_for_status()
         return Response(response=response, data=response.json())
 
+    @destructive_operation
     @require_auth
     def request_reviewers(
         self,
@@ -237,6 +241,7 @@ class Api(BaseApiClient):
             "next_cursor": page.get("endCursor") if page.get("hasNextPage") else None,
         }
 
+    @destructive_operation
     @require_auth
     def resolve_review_thread(self, thread_id: str) -> dict:
         """Resolve one review thread; a resolved thread is returned without a write."""
@@ -251,6 +256,7 @@ class Api(BaseApiClient):
         thread = ((data or {}).get("resolveReviewThread") or {}).get("thread") or {}
         return {"thread_id": thread_id, "isResolved": bool(thread.get("isResolved"))}
 
+    @destructive_operation
     @require_auth
     def enable_pull_request_auto_merge(
         self,
@@ -278,6 +284,7 @@ class Api(BaseApiClient):
         )
         return {"armed": True, "number": number, "data": data}
 
+    @destructive_operation
     @require_auth
     def disable_pull_request_auto_merge(
         self, owner: str, repo: str, number: int
@@ -305,6 +312,7 @@ class Api(BaseApiClient):
         )
         return {"number": number, "state": response.json().get("state", "closed")}
 
+    @destructive_operation
     @require_auth
     def mark_pull_request_ready_for_review(
         self, owner: str, repo: str, number: int

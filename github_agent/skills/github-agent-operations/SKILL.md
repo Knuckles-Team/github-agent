@@ -19,7 +19,7 @@ Typed github_* tools take owner and repo explicitly; resolve both before acting.
 
 - Resolve owner and repo (and the pull request number) before any call.
 - Read first, then change, then read the object back.
-- Delete, remove and merge-class tools take confirm=true or an explicit request; ask first.
+- Every tool that changes GitHub takes confirm=true. Pass it only after the person agreed to that change.
 
 ## Steps
 
@@ -77,6 +77,7 @@ Run a GraphQL query or discover the schema for fleet-wide reads. Contract steps,
 
 1. `github_discover_graphql_schema`(; optional type_name)
 2. `github_graphql`(query; optional variables, operation_name)
+3. `github_graphql_mutation`(mutation; optional variables, operation_name, confirm) (destructive: pass confirm=true only after the person agrees)
 
 ### deliver-change-proposals
 

@@ -36,7 +36,15 @@ No unknowns. Each row names the code it touches.
 
 ## Phase 1: Design
 
-The rows are delivered in place; the design is the caller chain below.
+The rows are delivered in place; the caller chain is below.
+
+- **Owner:** this connector owns its name and its start command. The SDK owns `serve` and `build_server`.
+- **Cohesion:** the name, the entry point and the console script sit together in `pyproject.toml`.
+- **Dependency direction:** the package calls the SDK start command. Nothing in the SDK names this package.
+- **Interface depth:** none, the design is concrete code. One console script and one module call replace the second server builder.
+- **Special cases:** none. The script and `python -m github_agent` take the same path.
+- **State:** none. Starting stores nothing.
+- **Environment:** the SDK reads the transport, host and port settings. This change adds none.
 
 ## Phase 2: Task approach
 
@@ -52,8 +60,9 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 
 ## Production caller chain
 
-1. `CONN-GITHUB-AGENT-CONNECTOR-IDENTITY-R001`: console_script github-mcp -> github_agent/mcp_server.py::mcp_server (L3692) -> get_mcp_instance (L3658) -> create_mcp_server with ConnectorContent.for_package('github_agent', ...); the scion_sdk.connector entry point is github_agent::connector (__init__.py L10).
+1. `CONN-GITHUB-AGENT-CONNECTOR-IDENTITY-R001`: console_script github-mcp -> scion_sdk.cli:serve -> scion_sdk.connector.run -> build_server('github_agent') -> the scion_sdk.connector entry point github_agent::connector (__init__.py).
 2. `CONN-GITHUB-AGENT-CONNECTOR-IDENTITY-R002`: github_agent/auth.py::get_client (L117) -> github_agent/github_gql.py::GraphQL (L13) -> execute_gql (L74) -> scion_sdk.transports.graphql.GraphQLClient.execute.
+3. `CONN-GITHUB-AGENT-CONNECTOR-IDENTITY-R003`: console_script github-mcp -> scion_sdk.cli:serve -> scion_sdk.connector.run -> build_server('github_agent') -> the scion_sdk.connector entry point github_agent::connector (__init__.py).
 
 ## Cross-repo seams
 

@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 from fastmcp import Client
+from scion_sdk.connector import build_server
 
 PACKAGE = "github_agent"
 ROOT = Path(list(importlib.import_module(PACKAGE).__path__)[0])
@@ -16,18 +17,7 @@ pytestmark = pytest.mark.spec("CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R001")
 
 
 def _server():
-    from unittest.mock import patch
-
-    from fastmcp import FastMCP
-
-    module = importlib.import_module("github_agent.mcp_server")
-    with patch(
-        "sys.argv", ["github-mcp", "--transport", "stdio", "--auth-type", "none"]
-    ):
-        result = module.get_mcp_instance()
-    if isinstance(result, FastMCP):
-        return result
-    return next(value for value in result if isinstance(value, FastMCP))
+    return build_server("github_agent", command_args=[])[1]
 
 
 async def _listings():

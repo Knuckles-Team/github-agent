@@ -178,8 +178,7 @@ def _synthesize_mcp_tool_params(tool: Any) -> dict[str, str]:
 @pytest.mark.usefixtures("mock_session")
 def test_mcp_server_coverage():
     from fastmcp.server.middleware.rate_limiting import RateLimitingMiddleware
-
-    from github_agent.mcp_server import get_mcp_instance
+    from scion_sdk.connector import build_server
 
     async def mock_on_request(self, context, call_next):
         return await call_next(context)
@@ -190,8 +189,7 @@ def test_mcp_server_coverage():
             api = mock_gc.return_value
             api.get_repositories.return_value = MagicMock(data=[])
 
-            mcp_data = get_mcp_instance()
-            mcp = mcp_data[0] if isinstance(mcp_data, tuple) else mcp_data
+            mcp = build_server("github_agent", command_args=[])[1]
 
             async def run_tools():
                 tool_objs = (

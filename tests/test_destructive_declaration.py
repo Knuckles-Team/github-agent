@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import asyncio
 import importlib
-from unittest.mock import patch
 
 import pytest
 import requests
 from fastmcp import Client, FastMCP
 from mcp.shared.exceptions import MCPError
+from scion_sdk.connector import build_server
 from scion_sdk.mcp.call_context import APPROVAL_META_KEY
 
 pytestmark = pytest.mark.spec("CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R008")
@@ -23,14 +23,7 @@ CLASSIFIED = {"github_delete_repository", "github_delete_branch"}
 
 
 def _server() -> FastMCP:
-    module = importlib.import_module("github_agent.mcp_server")
-    with patch(
-        "sys.argv", ["github-mcp", "--transport", "stdio", "--auth-type", "none"]
-    ):
-        result = module.get_mcp_instance()
-    if isinstance(result, FastMCP):
-        return result
-    return next(value for value in result if isinstance(value, FastMCP))
+    return build_server("github_agent", command_args=[])[1]
 
 
 def test_declared_and_classified_operations_are_destructive_tools_that_ask_first(

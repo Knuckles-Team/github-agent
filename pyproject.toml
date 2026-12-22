@@ -18,7 +18,7 @@ email = "maintainers@knuckles.team"
 text = "MIT"
 
 [project.scripts]
-github-mcp = "github_agent.mcp_server:mcp_server"
+github-mcp = "scion_sdk.cli:serve"
 
 [project.optional-dependencies]
 mcp = [ ]
@@ -64,6 +64,7 @@ ignore = [ "E402", "E501", "B008",]
 
 [tool.setuptools.packages.find]
 where = [ ".",]
+include = ["github_agent", "github_agent.*"]
 
 [tool.pipelines_hooks.ste]
 exempt = ["specs/*", "specs/**/*"]

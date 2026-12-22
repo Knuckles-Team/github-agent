@@ -6,6 +6,7 @@ from scion_sdk.exceptions import (
     ParameterError,
     require_auth,
 )
+from scion_sdk.mcp.destructive import destructive_operation
 
 from github_agent.api.api_client_base import BaseApiClient
 from github_agent.github_input_models import (
@@ -75,6 +76,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
 
+    @destructive_operation
     @require_auth
     def update_organization(self, org: str, **kwargs) -> Response:
         """Update an organization's profile and member settings.
@@ -106,6 +108,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
 
+    @destructive_operation
     @require_auth
     def delete_organization(self, org: str) -> Response:
         """Schedule an organization for deletion. IRREVERSIBLE.
@@ -124,6 +127,7 @@ class Api(BaseApiClient):
         response.raise_for_status()
         return Response(response=response, data={"status": "deletion_scheduled"})
 
+    @destructive_operation
     @require_auth
     def create_organization(
         self, login: str, admin: str, profile_name: str | None = None
@@ -169,6 +173,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
 
+    @destructive_operation
     @require_auth
     def create_organization_repository(self, org: str, name: str, **kwargs) -> Response:
         """Create a repository in an organization.
@@ -212,6 +217,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
 
+    @destructive_operation
     @require_auth
     def set_organization_membership(
         self, org: str, username: str, role: str = "member"
@@ -236,6 +242,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
 
+    @destructive_operation
     @require_auth
     def remove_organization_member(self, org: str, username: str) -> Response:
         """Remove a user from an organization (repositories access included).

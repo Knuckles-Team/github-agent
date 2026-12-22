@@ -4,6 +4,7 @@ from scion_sdk.exceptions import (
     ParameterError,
     require_auth,
 )
+from scion_sdk.mcp.destructive import destructive_operation
 
 from github_agent.api.api_client_base import BaseApiClient
 from github_agent.github_input_models import (
@@ -29,6 +30,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
 
+    @destructive_operation
     @require_auth
     def create_branch(self, owner: str, repo: str, branch: str, ref: str) -> Response:
         """Create a new branch in a repository (using git ref creation)."""
@@ -44,6 +46,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
 
+    @destructive_operation
     @require_auth
     def delete_branch(self, owner: str, repo: str, branch: str) -> Response:
         """Delete a branch in a repository."""
@@ -78,6 +81,7 @@ class Api(BaseApiClient):
         response.raise_for_status()
         return Response(response=response, data=response.json())
 
+    @destructive_operation
     @require_auth
     def update_branch_protection(
         self, owner: str, repo: str, branch: str, protection_config: dict
@@ -91,6 +95,7 @@ class Api(BaseApiClient):
         response.raise_for_status()
         return Response(response=response, data=response.json())
 
+    @destructive_operation
     @require_auth
     def delete_branch_protection(self, owner: str, repo: str, branch: str) -> Response:
         """Delete branch protection configuration."""

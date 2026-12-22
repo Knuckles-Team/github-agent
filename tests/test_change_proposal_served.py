@@ -66,6 +66,7 @@ def test_served_tools_and_normalizer_round_trip(monkeypatch):
     graphql = FakeGraphQL(load("review_threads.json"))
     monkeypatch.setattr("github_agent.auth.get_graphql_client", lambda *a, **k: graphql)
     base = {"owner": "o", "repo": "r"}
+    approved = {APPROVAL_META_KEY: "approval:1"}
 
     async def call(
         client: Client,
@@ -121,13 +122,23 @@ def test_served_tools_and_normalizer_round_trip(monkeypatch):
 
             before = len(transport.writes)
             resolved = await call(
-                client, "github_resolve_review_thread", {"thread_id": "PRRT_a"}
+                client,
+                "github_resolve_review_thread",
+                {"thread_id": "PRRT_a", "confirm": True},
+                approved,
             )
             assert payload(resolved)["isResolved"] is True
             reply = await call(
                 client,
                 "github_create_review_comment_reply",
-                {**base, "pull_number": 7, "comment_id": 5, "body": "ok"},
+                {
+                    **base,
+                    "pull_number": 7,
+                    "comment_id": 5,
+                    "body": "ok",
+                    "confirm": True,
+                },
+                approved,
             )
             assert not reply.is_error
             assert len(transport.writes) == before + 1
@@ -148,8 +159,9 @@ def test_served_tools_and_normalizer_round_trip(monkeypatch):
                     "number": 7,
                     "expected_head_sha": "2" * 40,
                     "approval_ref": "approval:1",
+                    "confirm": True,
                 },
-                {APPROVAL_META_KEY: "approval:1"},
+                approved,
             )
             assert moved.is_error and "head_mismatch" in json.dumps(
                 moved.content[0].text
@@ -157,7 +169,14 @@ def test_served_tools_and_normalizer_round_trip(monkeypatch):
             oversized = await call(
                 client,
                 "github_create_review_comment_reply",
-                {**base, "pull_number": 7, "comment_id": 5, "body": "x" * 65_537},
+                {
+                    **base,
+                    "pull_number": 7,
+                    "comment_id": 5,
+                    "body": "x" * 65_537,
+                    "confirm": True,
+                },
+                approved,
             )
             assert oversized.is_error and "oversized" in oversized.content[0].text
             unknown = await call(

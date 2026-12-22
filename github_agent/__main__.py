@@ -1,4 +1,4 @@
-from github_agent.mcp_server import mcp_server
+from scion_sdk.connector import run
 
 if __name__ == "__main__":
-    mcp_server()
+    run("github_agent")

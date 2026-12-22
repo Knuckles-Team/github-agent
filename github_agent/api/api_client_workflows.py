@@ -6,6 +6,7 @@ from scion_sdk.exceptions import (
     ParameterError,
     require_auth,
 )
+from scion_sdk.mcp.destructive import destructive_operation
 
 from github_agent.api.api_client_base import BaseApiClient
 from github_agent.github_input_models import (
@@ -70,6 +71,7 @@ class Api(BaseApiClient):
         except ValidationError as e:
             raise ParameterError(f"Invalid parameters: {e.errors()}") from e
 
+    @destructive_operation
     @require_auth
     def trigger_workflow_dispatch(
         self,
@@ -91,6 +93,7 @@ class Api(BaseApiClient):
         response.raise_for_status()
         return Response(response=response, data={"status": "dispatched"})
 
+    @destructive_operation
     @require_auth
     def rerun_workflow_run(self, owner: str, repo: str, run_id: int) -> Response:
         """Re-run a workflow run."""
@@ -101,6 +104,7 @@ class Api(BaseApiClient):
         response.raise_for_status()
         return Response(response=response, data={"status": "rerun_triggered"})
 
+    @destructive_operation
     @require_auth
     def cancel_workflow_run(self, owner: str, repo: str, run_id: int) -> Response:
         """Cancel a workflow run."""
@@ -111,6 +115,7 @@ class Api(BaseApiClient):
         response.raise_for_status()
         return Response(response=response, data={"status": "cancelled"})
 
+    @destructive_operation
     @require_auth
     def delete_workflow_run(self, owner: str, repo: str, run_id: int) -> Response:
         """Delete a workflow run."""

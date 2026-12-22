@@ -4,6 +4,7 @@ import warnings
 from fastmcp import Context, FastMCP
 from fastmcp.dependencies import Depends
 from fastmcp.utilities.logging import get_logger
+from mcp.types import ToolAnnotations
 from pydantic import Field
 
 # Filter RequestsDependencyWarning early to prevent log spam
@@ -21,19 +22,12 @@ warnings.filterwarnings("ignore", message=".*urllib3.*or chardet.*")
 warnings.filterwarnings("ignore", message=".*urllib3.*or charset_normalizer.*")
 
 import logging
-import sys
-from pathlib import Path
 from typing import Any
 
-from scion_sdk.config import load_config
 from scion_sdk.connector_identity import connector_version
 from scion_sdk.mcp.concurrency import run_blocking
-from scion_sdk.mcp.content import ConnectorContent
-from scion_sdk.mcp.destructive import guard_destructive
-from scion_sdk.mcp.server import create_mcp_server
-from scion_sdk.mcp.tool_surface import register_tool_surface
+from scion_sdk.mcp.destructive import destructive_operation, guard_destructive
 
-from github_agent.api_client import Api
 from github_agent.auth import (
     get_client,
     get_graphql_client,
@@ -43,6 +37,15 @@ __version__ = connector_version("github_agent")
 logger = get_logger("GithubMCPServer")
 logger.setLevel(logging.INFO)
 
+
+#: An ingest or reconcile tool reads GitHub and changes only the graph or the ledger.
+_OWN_STATE = ToolAnnotations(read_only_hint=False, destructive_hint=False)
+_READ = ToolAnnotations(read_only_hint=True, destructive_hint=False)
+_DESTRUCTIVE = ToolAnnotations(read_only_hint=False, destructive_hint=True)
+_CONFIRM = Field(
+    default=False,
+    description="Confirm this destructive call when the client cannot be asked.",
+)
 
 _PIPELINE_LIST_KEYS = ("owner", "repo", "status", "branch", "per_page", "max_pages")
 
@@ -97,7 +100,7 @@ async def _ingest_pipeline_jobs_by_run(
 
 
 def register_ingest_tools(mcp: FastMCP):
-    @mcp.tool(tags={"kg"})
+    @mcp.tool(tags={"kg"}, annotations=_OWN_STATE)
     async def github_ingest_repos(
         visibility: str | None = Field(
             default=None, description="Only repositories with this visibility."
@@ -144,7 +147,7 @@ def register_ingest_tools(mcp: FastMCP):
         result = await ingest_repositories(records)
         return {"listed": len(records), "ingested": result}
 
-    @mcp.tool(tags={"kg"})
+    @mcp.tool(tags={"kg"}, annotations=_OWN_STATE)
     async def github_ingest_pipelines(
         owner: str = Field(description="Repository owner."),
         repo: str = Field(description="Repository name."),
@@ -220,9 +223,10 @@ def register_auto_merge_tools(mcp: FastMCP):
 
     @mcp.tool(
         tags={"pulls"},
-        annotations={"readOnlyHint": False, "destructiveHint": True},
+        annotations=_DESTRUCTIVE,
         meta={"owner_approval_required": True},
     )
+    @destructive_operation
     async def github_pulls_enable_auto_merge(
         owner: str = Field(description="Repository owner."),
         repo: str = Field(description="Repository name."),
@@ -230,11 +234,7 @@ def register_auto_merge_tools(mcp: FastMCP):
         merge_method: str = Field(
             default="MERGE", description="MERGE, SQUASH or REBASE."
         ),
-        client=Depends(get_client),
-        confirm: bool = Field(
-            default=False,
-            description="Confirm this destructive call when the client cannot be asked.",
-        ),
+        confirm: bool = _CONFIRM,
         ctx: Context | None = Field(default=None, description="MCP context"),
     ) -> Any:
         """Turn on auto-merge for a pull request: it merges once required checks pass."""
@@ -246,6 +246,8 @@ def register_auto_merge_tools(mcp: FastMCP):
         )
         if refused is not None:
             return refused
+        # The client reads from GitHub when it is built, so it comes after the check.
+        client = await run_blocking(get_client)
         try:
             gql_client = await run_blocking(get_graphql_client)
         except Exception as e:
@@ -268,17 +270,26 @@ def register_auto_merge_tools(mcp: FastMCP):
             "data": data,
         }
 
-    @mcp.tool(
-        tags={"pulls"}, annotations={"readOnlyHint": False, "destructiveHint": False}
-    )
+    @mcp.tool(tags={"pulls"}, annotations=_DESTRUCTIVE)
+    @destructive_operation
     async def github_pulls_disable_auto_merge(
         owner: str = Field(description="Repository owner."),
         repo: str = Field(description="Repository name."),
         number: int = Field(description="Pull request number."),
-        client=Depends(get_client),
+        confirm: bool = _CONFIRM,
         ctx: Context | None = Field(default=None, description="MCP context"),
     ) -> Any:
         """Turn off auto-merge for a pull request."""
+        refused = await guard_destructive(
+            ctx,
+            "disable_auto_merge",
+            {"owner": owner, "repo": repo, "number": number},
+            confirm=confirm,
+        )
+        if refused is not None:
+            return refused
+        # The client reads from GitHub when it is built, so it comes after the check.
+        client = await run_blocking(get_client)
         try:
             gql_client = await run_blocking(get_graphql_client)
         except Exception as e:
@@ -308,7 +319,7 @@ def register_content_tools(mcp: FastMCP):
 
     @mcp.tool(
         tags={"contents"},
-        annotations={"readOnlyHint": True, "destructiveHint": False},
+        annotations=_READ,
     )
     async def github_repository_file_preview(
         change_set: dict[str, Any] = change_set_field,
@@ -318,21 +329,26 @@ def register_content_tools(mcp: FastMCP):
 
         return await apply_repository_file("preview", change_set)
 
-    @mcp.tool(
-        tags={"contents"},
-        annotations={"readOnlyHint": False, "destructiveHint": False},
-    )
+    @mcp.tool(tags={"contents"}, annotations=_DESTRUCTIVE)
+    @destructive_operation
     async def github_repository_file_apply(
         change_set: dict[str, Any] = change_set_field,
+        confirm: bool = _CONFIRM,
+        ctx: Context | None = Field(default=None, description="MCP context"),
     ) -> Any:
         """Apply one approved, byte-exact file effect as a conditional commit."""
+        refused = await guard_destructive(
+            ctx, "repository_file_apply", {"change_set": change_set}, confirm=confirm
+        )
+        if refused is not None:
+            return refused
         from github_agent.writeback.tool import apply_repository_file
 
         return await apply_repository_file("apply", change_set)
 
     @mcp.tool(
         tags={"contents"},
-        annotations={"readOnlyHint": False, "destructiveHint": False},
+        annotations=_OWN_STATE,
     )
     async def github_repository_file_reconcile(
         change_set: dict[str, Any] = change_set_field,
@@ -343,59 +359,96 @@ def register_content_tools(mcp: FastMCP):
         return await apply_repository_file("reconcile", change_set)
 
 
-def register_graphql_tools(mcp: FastMCP):
-    from github_agent.auth import get_graphql_client
+async def _execute_graphql(
+    client: Any, document: str, variables: str, operation_name: str | None
+) -> Any:
+    """Run one GraphQL document and return its data, or a bounded error."""
+    import json
 
-    @mcp.tool(tags={"graphql"})
+    from scion_sdk.transports.graphql import GraphQLMutationRefused
+
+    try:
+        vars_dict = json.loads(variables) if variables else None
+    except Exception as e:
+        return {"error": f"Invalid variables JSON: {type(e).__name__}"}
+
+    try:
+        return await run_blocking(
+            client.execute_gql,
+            query_str=document,
+            variables=vars_dict,
+            operation_name=operation_name,
+        )
+    except GraphQLMutationRefused as refusal:
+        return {
+            "code": refusal.code,
+            "error": "This tool runs queries only. Use github_graphql_mutation.",
+        }
+    except Exception as e:
+        return {"error": f"GraphQL execution failed: {type(e).__name__}"}
+
+
+def register_graphql_tools(mcp: FastMCP):
+    from github_agent.auth import get_graphql_client, get_graphql_query_client
+
+    variables_field = Field(
+        default="{}",
+        description="JSON string of variables to pass along with the document.",
+    )
+    operation_field = Field(
+        default=None,
+        description="Name of the operation to run when the document holds several.",
+    )
+
+    @mcp.tool(tags={"graphql"}, annotations=_READ)
     async def github_graphql(
-        query: str = Field(
-            description="The raw GraphQL query or mutation string to execute against the GitHub API."
-        ),
-        variables: str = Field(
-            default="{}",
-            description="JSON string of variables to pass along with the query.",
-        ),
-        operation_name: str | None = Field(
-            default=None,
-            description="Optional operation name if executing a specific query within the document.",
-        ),
-        client=Depends(get_graphql_client),
+        query: str = Field(description="The GraphQL query. A mutation is refused."),
+        variables: str = variables_field,
+        operation_name: str | None = operation_field,
+        client=Depends(get_graphql_query_client),
         ctx: Context | None = Field(
             default=None, description="MCP context for progress reporting"
         ),
     ) -> Any:
-        """Execute raw GraphQL queries and mutations natively on GitHub.
+        """Read from GitHub with one GraphQL query.
 
         One request can fan out across many repositories via aliased sub-queries
         (e.g. fetch the latest-commit CI status for the whole fleet in a single
-        call) — far cheaper than one REST request per repository.
+        call), far cheaper than one REST request per repository. A mutation is
+        refused before any request; ``github_graphql_mutation`` runs it.
         """
         if ctx:
             await ctx.info("Executing GitHub GraphQL query...")
-        import json
+        return await _execute_graphql(client, query, variables, operation_name)
 
-        try:
-            vars_dict = json.loads(variables) if variables else None
-        except Exception as e:
-            return {"error": f"Invalid variables JSON: {type(e).__name__}"}
+    @mcp.tool(tags={"graphql"}, annotations=_DESTRUCTIVE)
+    @destructive_operation
+    async def github_graphql_mutation(
+        mutation: str = Field(description="The GraphQL mutation to run."),
+        variables: str = variables_field,
+        operation_name: str | None = operation_field,
+        client=Depends(get_graphql_client),
+        confirm: bool = _CONFIRM,
+        ctx: Context | None = Field(default=None, description="MCP context"),
+    ) -> Any:
+        """Change something on GitHub with one GraphQL mutation."""
+        refused = await guard_destructive(
+            ctx,
+            "graphql_mutation",
+            {"mutation": mutation, "variables": variables},
+            confirm=confirm,
+        )
+        if refused is not None:
+            return refused
+        return await _execute_graphql(client, mutation, variables, operation_name)
 
-        try:
-            return await run_blocking(
-                client.execute_gql,
-                query_str=query,
-                variables=vars_dict,
-                operation_name=operation_name,
-            )
-        except Exception as e:
-            return {"error": f"GraphQL execution failed: {type(e).__name__}"}
-
-    @mcp.tool(tags={"graphql"})
+    @mcp.tool(tags={"graphql"}, annotations=_READ)
     async def github_discover_graphql_schema(
         type_name: str | None = Field(
             default=None,
             description="Optional GraphQL type name to inspect (e.g. 'Repository', 'CheckSuite'). If omitted, lists all available types.",
         ),
-        client=Depends(get_graphql_client),
+        client=Depends(get_graphql_query_client),
         ctx: Context | None = Field(
             default=None, description="MCP context for progress reporting"
         ),
@@ -438,60 +491,3 @@ TOOL_REGISTRY = [
     ("ingest", "INGESTTOOL", register_ingest_tools),
     ("graphql", "GRAPHQLTOOL", register_graphql_tools),
 ]
-
-
-def get_mcp_instance() -> tuple[Any, Any, Any, Any, Any]:
-    """Build the server: one typed tool per GitHub API operation."""
-    load_config()
-    args, mcp, middlewares = create_mcp_server(
-        name="Github MCP",
-        version=__version__,
-        instructions="Github MCP Server - Manage your repositories, issues, and pull requests.",
-        content=ConnectorContent.for_package(
-            "github_agent",
-            Path(__file__).resolve().parent,
-            __version__,
-        ),
-    )
-
-    registered_tags = register_tool_surface(
-        mcp,
-        client_cls=Api,
-        get_client=get_client,
-        service="github-agent",
-        tool_registry=TOOL_REGISTRY,
-        manifest=[
-            {"method": method, "owner_approval_required": True}
-            for method in OWNER_APPROVAL_OPERATIONS
-        ],
-    )
-
-    for mw in middlewares:
-        mcp.add_middleware(mw)
-
-    tools_dict = (
-        mcp._tools
-        if hasattr(mcp, "_tools")
-        else mcp.get_tools()
-        if hasattr(mcp, "get_tools")
-        else {}
-    )
-    imported_tools = list(tools_dict.keys())
-    return mcp, args, middlewares, registered_tags, imported_tools
-
-
-def mcp_server() -> None:
-    mcp, args, middlewares, registered_tags, imported_tools = get_mcp_instance()
-    print(f"Starting GitHub Agent MCP v{__version__}", file=sys.stderr)
-
-    if args.transport == "stdio":
-        mcp.run(transport="stdio")
-    elif args.transport == "streamable-http":
-        mcp.run(transport="streamable-http", host=args.host, port=args.port)
-    else:
-        logger.error(f"Unsupported transport: {args.transport}")
-        sys.exit(1)
-
-
-if __name__ == "__main__":
-    mcp_server()

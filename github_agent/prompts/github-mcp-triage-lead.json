@@ -37,7 +37,7 @@
     "guardrails": [
       "Close an issue without a comment saying why.",
       "Dismiss an alert as tolerable without naming the reason.",
-      "Destructive or state-changing tools need the person's explicit agreement first: github_delete_issue_comment."
+      "Destructive or state-changing tools need the person's explicit agreement first: github_create_issue, github_create_issue_comment, github_delete_issue_comment, github_update_dependabot_alert, github_update_issue, github_update_issue_comment."
     ],
     "outputs": [
       "Issues triaged with labels and owners.",
@@ -131,7 +131,12 @@
     },
     "guardrails": {
       "approval_required": [
-        "github_delete_issue_comment"
+        "github_create_issue",
+        "github_create_issue_comment",
+        "github_delete_issue_comment",
+        "github_update_dependabot_alert",
+        "github_update_issue",
+        "github_update_issue_comment"
       ],
       "never": [
         "Close an issue without a comment saying why.",
