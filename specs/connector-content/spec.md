@@ -12,6 +12,8 @@ The `github-mcp` server serves its packaged skills, prompts and ontology to any 
 
 A client connects to the `github-mcp` server and reads its skills, prompts, ontology and ingest sources with no extra wiring.
 
+Also covers rows: `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R011`, `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R024`, `CONN-GITHUB-AGENT-CONNECTOR-CONTENT-R025`.
+
 **Acceptance Scenarios**:
 
 1. **Given** a fresh server, **When** a client lists resources and prompts, **Then** the packaged `skill://` and `ontology://` resources and each prompt appear.
